@@ -10,7 +10,7 @@ from sensor_msgs.msg import LaserScan
 from rcl_interfaces.srv import SetParameters
 from rclpy.parameter import Parameter
 from rclpy.qos import qos_profile_sensor_data
-from policy import bounded,limits
+from policy import bounded,limits,triggers
 
 def main(root,mode,loss):
     rclpy.init()
@@ -46,7 +46,7 @@ def main(root,mode,loss):
     last_request=[-1.]
     with (root/'drive.csv').open('x',buffering=1) as f,(root/'inflation.csv').open('x',buffering=1) as g:
         writer=csv.writer(f)
-        writer.writerow('sim wall command scan loc spread limit radius global local v_in w_in v w reason'.split())
+        writer.writerow('sim wall command scan loc spread limit radius global local v_in w_in v w reason spread_level age_level'.split())
         updates=csv.writer(g)
         updates.writerow('sim map radius success reason'.split())
         def update(t,target):
@@ -81,7 +81,8 @@ def main(root,mode,loss):
             pub.publish(cmd)
             update(t,radius)
             writer.writerow([t,time.monotonic(),tc,scan[0],spread[1],spread[0],cap,radius,
-                             applied['global'],applied['local'],v,w,cmd.linear.x,cmd.angular.z,reason])
+                             applied['global'],applied['local'],v,w,cmd.linear.x,cmd.angular.z,reason,
+                             *triggers(spread[0],age)])
         node.create_timer(1/30,tick)
         try:
             rclpy.spin(node)

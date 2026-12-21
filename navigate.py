@@ -47,6 +47,10 @@ def main():
         folder=Path(sys.argv[1])
         task=folder/'task.json'
         recovery=None
+        relocation=None
+        if task.exists() and json.loads(task.read_text()).get('mission')=='relocalize':
+            from relocate import Relocation
+            relocation=Relocation(nav,stop,stationary,folder)
         if task.exists() and json.loads(task.read_text()).get('recovery'):
             from recovery import Recovery
             recovery=Recovery(nav,stop,stationary)
@@ -78,10 +82,13 @@ def main():
             nav.waitUntilNav2Active()
             print('导航就绪',counts)
             for goal in route[1:]:
+                sent_wall=time.monotonic()
                 if not nav.goToPose(pose(*goal)):
                     raise RuntimeError('目标被拒绝')
                 start=nav.get_clock().now()
                 while not nav.isTaskComplete():
+                    if relocation and not relocation.tick(pose(*goal)):
+                        raise RuntimeError('定位恢复未通过')
                     if recovery and recovery.stale():
                         if recovery.events:
                             nav.cancelTask()
@@ -95,7 +102,8 @@ def main():
                         break
                 result=nav.getResult()
                 with (folder/'goals.jsonl').open('a') as stream:
-                    print(json.dumps(dict(goal=goal,start=start.nanoseconds/1e9,end=nav.get_clock().now().nanoseconds/1e9,result=result.name)),file=stream)
+                    print(json.dumps(dict(goal=goal,start=start.nanoseconds/1e9,sent_wall=sent_wall,
+                        end=nav.get_clock().now().nanoseconds/1e9,result=result.name)),file=stream)
                 if result!=TaskResult.SUCCEEDED:
                     break
             before=counts['odom']

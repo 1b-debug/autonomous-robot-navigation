@@ -32,6 +32,9 @@ def profile(folder):
                       wall_gap_ms=quant(1000*np.diff(received)),signed_stamp_age_ms=quant(delay))
     lengths=[]
     turns=[]
+    sent=events[0].get('sent_wall')
+    first=next((r[2] for r in obs if r[0]=='plan' and len(r[4])>=2
+                and sent is not None and r[2]>=sent and r[1]<=end),None)
     for row in topic('plan'):
         if len(row[4])<2:
             continue
@@ -55,11 +58,13 @@ def profile(folder):
         dy=np.abs(y-b['y'])-b['d']/2
         dist=np.minimum(dist,np.hypot(dx.clip(min=0),dy.clip(min=0))+np.maximum(dx,dy).clip(max=0))
     if len(walker):
+        radius=json.loads((folder/'task.json').read_text())['walker'].get('radius',.22)
         dist=np.minimum(dist,np.hypot(x-np.interp(gt[:,0],walker[:,0],walker[:,1]),
-                                    y-np.interp(gt[:,0],walker[:,0],walker[:,2]))-.22)
+                                    y-np.interp(gt[:,0],walker[:,0],walker[:,2]))-radius)
     elif json.loads((folder/'task.json').read_text())['walker']:
         raise ValueError('没有行人轨迹')
     return dict(run=folder.name,sim_s=sim,wall_s=wall,rtf=sim/wall,topics=rates,
+                first_path_wall_ms=(first-sent)*1000 if first is not None else None,
                 travel_m=float(np.linalg.norm(np.diff(gt[:,1:],axis=0),axis=1).sum()),
                 min_circle_clearance_m=float(dist.min()-.26),plans=len(lengths),
                 extra_plans=max(0,len(lengths)-len(events)),path_length_m=quant(lengths),

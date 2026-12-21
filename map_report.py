@@ -10,8 +10,14 @@ from backend import backend
 from graph_check import inspect
 from batch import manifest,sha
 
-def report(folder):
+def report(folder,supplement=None):
     plan=json.loads((folder/'plan.json').read_text())
+    if supplement:
+        extra=json.loads((supplement/'plan.json').read_text())
+        if (extra['original']!=sha(folder/'plan.json') or
+            any(extra[k]!=plan[k] for k in ('commit','inputs','environment')) or
+            extra['runs']!=[j for j in plan['runs'] if j['id']=='rgbd-83']):
+            raise ValueError('补测输入不一致')
     byseed={}
     records=[]
     for job in plan['runs']:
@@ -24,10 +30,20 @@ def report(folder):
         group=byseed.setdefault(task['seed'],[])
         row=dict(id=name,seed=task['seed'],profile=task['profile'],exit=rec['returncode'],
                  seconds=rec['seconds'],bytes=rec['bytes'])
+        if supplement and name=='rgbd-83':
+            if not rec['returncode']:
+                raise ValueError('禁止替换完整记录')
+            path=supplement/name
+            rec=json.loads((supplement/(name+'.json')).read_text())
+            if (rec['plan']!=sha(supplement/'plan.json') or rec['files']!=manifest(path)
+                or json.loads((path/'task.json').read_text())!=task):
+                raise ValueError('补测回执或任务不符')
+            row.update(original_exit=row['exit'],supplement=rec['plan'],exit=rec['returncode'],
+                       seconds=rec['seconds'],bytes=rec['bytes'])
         records.append(row)
         if rec['returncode']!=0:
             continue
-        beats=[json.loads(l) for l in (folder/(name+'.heartbeat')).read_text().splitlines()]
+        beats=[json.loads(l) for l in (path.parent/(name+'.heartbeat')).read_text().splitlines()]
         ticks=np.subtract(beats[-1]['cpu_ticks'],beats[0]['cpu_ticks'])
         row.update(wsl_min_free_kib=min(b['MemAvailable'] for b in beats),
                    wsl_busy_fraction=float(1-(ticks[3]+ticks[4])/ticks.sum()),
@@ -71,4 +87,4 @@ def report(folder):
     return dict(commit=plan['commit'],plan=sha(folder/'plan.json'),records=records,groups=groups,verdict=verdict)
 
 if __name__=='__main__':
-    print(json.dumps(report(Path(sys.argv[1])),indent=2,allow_nan=False))
+    print(json.dumps(report(*map(Path,sys.argv[1:])),indent=2,allow_nan=False))

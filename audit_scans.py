@@ -63,4 +63,3 @@ def check(folder):
 
 if __name__=='__main__':
     print(json.dumps([check(Path(p)) for p in sys.argv[1:]],indent=2))
-

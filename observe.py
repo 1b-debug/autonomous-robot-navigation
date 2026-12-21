@@ -44,8 +44,8 @@ def record(out,duration):
                     print('行人启动',phase,flush=True)
                 cmd=Twist()
                 dt=t-phase-mover.get('delay_s',0)
-                if dt>=0:
-                    cmd.linear.y=mover['speed_m_s']*(-1 if int(dt/mover['half_cycle_s'])%2 else 1)
+                from missions import velocity
+                cmd.linear.y=velocity(mover,dt)
                 pub.publish(cmd)
             for p in msg.pose:
                 if p.name in names:

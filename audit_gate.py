@@ -30,6 +30,19 @@ def audit(folder):
                 spread_q10_q50_q90=np.percentile(val('spread'),[10,50,90]).tolist(),
                 mismatch_s=float(np.sum(np.diff(t,append=t[-1])*((val('radius')!=val('global'))|
                                                                 (val('radius')!=val('local'))))))
+    if 'spread_level' in drive[0]:
+        from policy import triggers,limits
+        counts={k:0 for k in ('neither','age','spread','both')}
+        for d in drive:
+            spread=float(d['spread'])
+            age=float(d['sim'])-float(d['scan'])
+            a,b=triggers(spread,age)
+            if (int(d['spread_level']),int(d['age_level']))!=(a,b) or (
+                float(d['limit']),float(d['radius']))!=limits(task['strategy'],spread,age):
+                raise ValueError('策略记录不一致')
+            if d['reason']=='ok':
+                counts[('neither','age','spread','both')[2*int(a>0)+int(b>0)]]+=1
+        result.update(usable_trigger_counts=counts)
     if task.get('command_loss'):
         last=tc.max()
         if last<start or np.abs(v).max()<.1 or t[-1]-last<1.:

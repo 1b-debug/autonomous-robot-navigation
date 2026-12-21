@@ -15,7 +15,7 @@ HERE=Path(__file__).resolve().parent
 SHARE=Path('/opt/ros/jazzy/share')
 
 def run(out, scene, profile, mapping=False, guarded=False, fault=None, seed=17, recovery=False,
-        planner='navfn',controller='mppi',strategy=None,command_loss=False):
+        planner='navfn',controller='mppi',strategy=None,command_loss=False,mission_name='standard'):
     out.mkdir(parents=True,exist_ok=False)
     make_robot(out,profile)
     contacts=[]
@@ -24,6 +24,8 @@ def run(out, scene, profile, mapping=False, guarded=False, fault=None, seed=17, 
         contacts=sensors(out)
     build(scene,out,out/'rover.sdf')
     task=json.loads((out/'task.json').read_text())
+    from missions import mission
+    mission(out,task,mission_name)
     task.update(seed=seed,fault=fault,guarded=guarded,mapping=mapping,profile=profile,recovery=recovery,
                 planner=planner,controller=controller,strategy=strategy,extra_contacts=contacts,command_loss=command_loss)
     (out/'task.json').write_text(json.dumps(task,indent=2))
@@ -132,6 +134,8 @@ if __name__=='__main__':
     parser.add_argument('out',type=Path)
     parser.add_argument('--recover',action='store_true')
     from policy import MODES
+    from missions import MODES as missions
+    parser.add_argument('--mission',choices=missions,default='standard')
     parser.add_argument('--strategy',choices=MODES)
     parser.add_argument('--command-loss',action='store_true')
     parser.add_argument('--planner',choices=['navfn','rrt'],default='navfn')
@@ -150,4 +154,4 @@ if __name__=='__main__':
     with (state/'office.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         os.environ.update(ROS_DOMAIN_ID='84',GZ_PARTITION='rover84',ROS_AUTOMATIC_DISCOVERY_RANGE='LOCALHOST',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',ROS_LOG_DIR=str(state/'log'/args.out.name))
-        raise SystemExit(run(args.out.resolve(),args.scene,args.profile,args.mapping,args.guarded,args.fault,args.seed,args.recover,args.planner,args.controller,args.strategy,args.command_loss))
+        raise SystemExit(run(args.out.resolve(),args.scene,args.profile,args.mapping,args.guarded,args.fault,args.seed,args.recover,args.planner,args.controller,args.strategy,args.command_loss,args.mission))

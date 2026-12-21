@@ -1,4 +1,4 @@
-"""Static profile checks, including placement inside a world. No simulation."""
+"""静态检查传感器配置与世界中的放置方式，不启动仿真。"""
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory

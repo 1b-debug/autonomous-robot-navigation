@@ -3,15 +3,16 @@ import math
 
 MODES=('fixed','slow','matched','speed','inflate','adaptive')
 
+def triggers(spread,age):
+    """分散度门槛对应 5 cm 栅格的 0.6 格、1 格，延迟另行标记。"""
+    if not math.isfinite(spread) or not math.isfinite(age):
+        return 2,2
+    return int(spread>=.030)+int(spread>=.050),int(age>.22)+int(age>.40)
+
 def limits(mode,spread,age):
     if mode not in MODES:
         raise ValueError(mode)
-    # 用分档与死区避免参数服务每帧更新。分散程度不是碰撞概率。
-    level=max(0,min(2,int(spread>=.30)+int(spread>=.45)))
-    if age>.22:
-        level=max(1,level)
-    if age>.40:
-        level=2
+    level=max(triggers(spread,age))
     cap={'slow':.24,'matched':.34}.get(mode,.44)
     radius=.70
     if mode in ('adaptive','speed'):
