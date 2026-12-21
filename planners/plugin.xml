@@ -1,0 +1,5 @@
+<library path="indoor_planners">
+  <class type="indoor_planners::RRTStar" base_class_type="nav2_core::GlobalPlanner">
+    <description>有限预算的二维 RRT*，支持圆形底盘。</description>
+  </class>
+</library>

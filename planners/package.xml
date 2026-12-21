@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>indoor_planners</name>
+  <version>0.1.0</version>
+  <description>室内圆形底盘采样全局规划器</description>
+  <maintainer email="1b-debug@users.noreply.github.com">1b-debug</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>nav2_core</depend>
+  <depend>pluginlib</depend>
+  <depend>nav2_costmap_2d</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

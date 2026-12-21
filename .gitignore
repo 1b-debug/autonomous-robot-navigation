@@ -1,0 +1,9 @@
+__pycache__/
+rover/.checks/
+*.py[cod]
+build/
+install/
+log/
+*.db
+*.mcap
+
