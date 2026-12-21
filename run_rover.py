@@ -76,6 +76,8 @@ def run(out, scene, profile, mapping=False, guarded=False, fault=None, seed=17, 
         if fault:
             start('faults','python3','-u',HERE/'faults.py',out,fault,str(seed),'--ros-args','-p','use_sim_time:=true')
         start('observe','python3','-u',HERE/'observe.py',out,'180')
+        if mapping:
+            start('events','python3','-u',HERE/'map_events.py',out,profile,'--ros-args','-p','use_sim_time:=true')
         if not mapping:
             if strategy:
                 start('gate','python3','-u',HERE/'drive_gate.py',out,strategy,'loss' if command_loss else 'normal',
