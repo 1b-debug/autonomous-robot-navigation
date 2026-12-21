@@ -78,8 +78,39 @@ def main():
             p.pose.orientation.w=math.cos(a/2)
             return p
         try:
-            nav.setInitialPose(pose(*route[0]))
+            # 首次发布可能早于定位节点发现。仅在静止初始化阶段重发。
+            deadline=time.monotonic()+35
+            next_pose=0.
+            while not nav.initial_pose_received:
+                now=time.monotonic()
+                if now>=deadline:
+                    raise RuntimeError('初始化期间未收到定位消息')
+                if now>=next_pose and counts['scan'] and counts['odom']:
+                    nav.setInitialPose(pose(*route[0]))
+                    next_pose=now+1.
+                rclpy.spin_once(nav,timeout_sec=.02)
             nav.waitUntilNav2Active()
+            # Jazzy 的生命周期等待含阻塞休眠，先排空积压的时钟和扫描。
+            deadline=time.monotonic()+10
+            begin=time.monotonic()
+            recent=[]
+            max_span=.35 if task.exists() else 1.
+            def sync_scan(msg):
+                recent.append(msg.header.stamp.sec+msg.header.stamp.nanosec/1e9)
+            probe=nav.create_subscription(LaserScan,'scan',sync_scan,qos_profile_sensor_data)
+            while True:
+                rclpy.spin_once(nav,timeout_sec=.02)
+                current=nav.get_clock().now().nanoseconds/1e9
+                if time.monotonic()>=deadline:
+                    raise RuntimeError('派发前未取得连续新鲜扫描和静止里程计')
+                if (time.monotonic()-begin>.5 and len(recent)>=4 and
+                        0<=current-recent[-1]<.15 and .05<recent[-1]-recent[-4]<max_span and
+                        stationary and 0<=current-stationary[-1]<.15 and
+                        (not recovery or (recovery.last is not None and 0<=current-recovery.last<.15))):
+                    break
+            nav.destroy_subscription(probe)
+            (folder/'ready.json').write_text(json.dumps(dict(sim=current,wall=time.monotonic(),
+                scan=recent[-4:],odom=stationary[-1])))
             print('导航就绪',counts)
             for goal in route[1:]:
                 sent_wall=time.monotonic()

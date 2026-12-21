@@ -8,7 +8,7 @@ import numpy as np
 def quant(a):
     return np.percentile(a,[50,95,100]).tolist() if len(a) else None
 
-def profile(folder):
+def profile(folder,dispatch=False):
     def lines(f):
         return [json.loads(l) for l in (folder/f).read_text().splitlines()]
     events=lines('goals.jsonl')
@@ -19,6 +19,13 @@ def profile(folder):
     def topic(k):
         return [r for r in obs if r[0]==k and start<=r[1]<=end]
     clock=np.array([[r[1],r[2]] for r in obs if r[0]=='odom'])
+    if dispatch:
+        sent=events[0]['sent_wall']
+        if not clock[0,1]<=sent<clock[-1,1] or not np.all(np.diff(clock[:,1])>0):
+            raise ValueError('发送时刻不在旁路时钟覆盖内')
+        start=float(np.interp(sent,clock[:,1],clock[:,0]))
+        if start>=end:
+            raise ValueError('派发窗口无效')
     if clock[0,0]>start or clock[-1,0]<end or (np.diff(clock[:,0])<0).any():
         raise ValueError('里程计时间未覆盖任务，或时钟倒退')
     wall=float(np.diff(np.interp([start,end],clock[:,0],clock[:,1]))[0])
@@ -64,6 +71,7 @@ def profile(folder):
     elif json.loads((folder/'task.json').read_text())['walker']:
         raise ValueError('没有行人轨迹')
     return dict(run=folder.name,sim_s=sim,wall_s=wall,rtf=sim/wall,topics=rates,
+                start_sim=start,dispatch_corrected=dispatch,
                 first_path_wall_ms=(first-sent)*1000 if first is not None else None,
                 travel_m=float(np.linalg.norm(np.diff(gt[:,1:],axis=0),axis=1).sum()),
                 min_circle_clearance_m=float(dist.min()-.26),plans=len(lengths),
