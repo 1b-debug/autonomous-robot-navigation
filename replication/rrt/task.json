@@ -1,0 +1,36 @@
+{
+  "map": "M02",
+  "split": "development",
+  "route_xy_yaw": [
+    [
+      -2.5,
+      0,
+      0
+    ],
+    [
+      -2,
+      1.8,
+      1.571
+    ],
+    [
+      -2,
+      0,
+      -1.571
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      -1.7,
+      -1.571
+    ]
+  ],
+  "seed": 17,
+  "unit": "m,rad",
+  "minimum_door_width_m": 1.0,
+  "walker": null,
+  "contact_test": false
+}
