@@ -1,0 +1,1277 @@
+{
+  "id": "nav-v1",
+  "phase": "formal",
+  "utc": "2026-12-21T13:17:28.351666+00:00",
+  "commit": "b10bee0bda081258f7124c1eecff11d2b4ed7030",
+  "environment": "13f20b01ffcd973d13653588d192ba06f9a9970b03e648521ad3a3ca65c09709",
+  "inputs": {
+    "audit_gate.py": "4982713b4395d7b73e4225ed534b3cb6a38b4b4af45817c84e63b57a88a769d1",
+    "audit_map.py": "cbc8fee5d8ecbb1aa8731bb2b35fda0aeed7b2d7d05921c748b91dcc5384e713",
+    "audit_route.py": "2d927ea49b12d5b58a24ab3f4db809534a76477516d18ad34a06c83508a43001",
+    "audit_scans.py": "4d118681b5a4868e803383751dc92b85c5545ac66de40fa25de76701a584c222",
+    "audit_timing.py": "93c4b2acc2122d76e49d9ca126b8067df7ca2b4a90078c654cc472c2a27648c5",
+    "backend.py": "f4a35a2e9b212e7248b791982910b387940811959ce0a149b387d875ca1d3ae7",
+    "batch.py": "78f151caac17dfd4041bd4e931432163196f4e9d72344ad7744c9a29906f1c69",
+    "calibrate.py": "2d236479ae7ae51320fff2d62606882acb039da7e643c0baf4e7ddbee81d1a11",
+    "check_probe.py": "b88a61f64a57b9ffacbff75232bd23e284c052b6ce95661b9aac4a3b122a98e1",
+    "drive_gate.py": "e5c5135e799d6814f193001951ae8be11caffdd7f2ab2759e3f12a84b118ee6e",
+    "drive_test.py": "7264acd76ac12549ac8c99283f6af558c22c197b3d6cc410bab149dc360bf60d",
+    "faults.py": "35339cab85bb057472702ae1404622bedf49412fe3d0f4b183d9f128aad46fba",
+    "graph_check.py": "ecfad52c99d5ebfccf00209f9eccc01a0c75effc95484880d09a8d6c01b290d6",
+    "graph_slam.py": "46ee8efbedeb1fbe2beea0de4031684e96427a9e8e3416ef5bad0f845ac63127",
+    "map_client.py": "428011112c9cd2bd90579ed9bbb00645bf96b942f07271c76652c91d3654683c",
+    "map_events.py": "23ba84e98c4974d95006185ec5b664b7428fa2560eddefeff1226dfdc1ec269c",
+    "map_report.py": "ad68f33fdb3437afd15288b03de18240edc69811eb3fbac047f05e0294f6c5f0",
+    "missions.py": "778726f658fe291621d7064ad347bf582078a0b38b025c316e920b71291213ec",
+    "nav_setup.py": "2e81ae362cc9e373aa84ca7a202d598e7e2aa3bd5effbd38473e8f7dfa31a37c",
+    "navigate.py": "5e9d5f75c0a66f55751d4768fa3e238dec152072a8c14c99e69675f61aaf936c",
+    "observe.py": "aa672dd5f09fdd845366ac9192e82a802f81fafd8af36baa0f22c5fecd1e29e4",
+    "office.py": "30d81e81c8b3742f32774823a38f558a13d0a04550b49fa92dcd21294497f162",
+    "paired_map.py": "023145eab8ffa316c99d1153cb4802352da172e34949a7ea202175303651959a",
+    "planner_config.py": "70e1f32ac7f4dfa53eaa3c5baa8f7606e212641bb383ae4cf5c605e0395c673a",
+    "planners/CMakeLists.txt": "739a0efbb86f27f7fb3ca3d103ae25e1bc081b876d6f3a535da7c622a141b52e",
+    "planners/build.sh": "5474dc84139de7c68a34898315344e06a17ae241f613c02968b919e8cb9a97b6",
+    "planners/load.cpp": "1f9c5cbc5b29dc2e11a8c13c901c87754601255d4947f3ad034f3a6e6e8d0f06",
+    "planners/package.xml": "48b8c4a1ef42be7a9d5ca485c491fa3dbc4db1bf8b18bde12ccf7db543635800",
+    "planners/plugin.cpp": "7afcc974b8a2f13f1e680698dee759c731c303d21642f3c80fb495002b0054e7",
+    "planners/plugin.xml": "677dcc5a0e9c7db4a25c6b102d0d22661632c85882c9f828168ca7fbbe410cc7",
+    "planners/search.hpp": "f69d678adc0fcb318ab1d78f6ecdd599033d2ef4b245a26e9f871e176d1e804b",
+    "planners/test.cpp": "d3d73f3f15a33a8219c03a0845358d066fbff3f038e997ec01141d15ec2b7492",
+    "policy.py": "864acaf02de952f17851cd30f1133682ce9d1d448fb12608ff3e030fbea45df0",
+    "probe.sh": "8784c32ce8a7c631876a056215243f5b88f8bdde5d106dedca09c680a63aeb20",
+    "recovery.py": "f5ed3194d764f93e1c611d320ac3bfe6b3f356d959a87e4b2992c28b8d4aff72",
+    "relocate.py": "33a72d6d38d3c7f5fe3dafec0fac72c088b7dccf773247251dd70f369353039b",
+    "rover/build.py": "dfb45a4f918e0b1b0f4d3dacbe523e5f5a02cf91a8cd0098a1479e3c536a7265",
+    "rover/check.py": "bc0f3f7e767cf9927fab2dc8c6004880752a42d7f5247b4d1fb1ceb26e5a4cc1",
+    "run_rover.py": "71a9342f67880abc8d2f92147fb0c1a6e54895d44ccf9c5fbc6b58711b7df108",
+    "scenes.py": "a09d81b124f1ee9b9e92ecd6a00252d1448c6cb31f0c7317bcf72b7ea906744e",
+    "telemetry.py": "2cb18e6705b45d4d45973ea9f282fc61b9baaeab5fadb65e682a1a50e48f1914",
+    "test_policy.py": "0e67cb0029c7e6299db3dfb58a7e82ef738ebb55385b133f232f08c6f42f96c3",
+    "trial.sh": "c3127c2fdfeb78b2bb37c745c94a578020eb4ad4992816e642412130c59e0e2e"
+  },
+  "timeout_s": 155,
+  "min_free": {
+    "/mnt/c": 30,
+    "/mnt/d": 110
+  },
+  "runs": [
+    {
+      "id": "plan-101-M01-standard-clean-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-101-M01-standard-clean-fixed-rrt-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "rrt",
+        "--controller",
+        "mppi",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-101-M01-standard-clean-fixed-navfn-dwb",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "dwb",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-101-M02-door-clean-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-101-M02-door-clean-fixed-rrt-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "rrt",
+        "--controller",
+        "mppi",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-101-M02-door-clean-fixed-navfn-dwb",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "dwb",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-101-M01-standard-noise-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "noise",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-101-M01-standard-loss-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "loss",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-101-M01-standard-delay-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "delay",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-101-M01-standard-bias-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "bias",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-101-M01-standard-outage-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "outage",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "101",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M01-standard-clean-fixed-navfn-dwb",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "dwb",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M01-standard-clean-fixed-rrt-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "rrt",
+        "--controller",
+        "mppi",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M01-standard-clean-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M02-door-clean-fixed-navfn-dwb",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "dwb",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M02-door-clean-fixed-rrt-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "rrt",
+        "--controller",
+        "mppi",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M02-door-clean-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M01-standard-outage-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "outage",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M01-standard-bias-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "bias",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M01-standard-delay-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "delay",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M01-standard-loss-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "loss",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "plan-113-M01-standard-noise-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "noise",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "113",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-127-M01-standard-delay-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "delay",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "127",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-127-M01-standard-delay-adaptive-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "delay",
+        "--strategy",
+        "adaptive",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "127",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-127-M01-standard-delay-slow-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "delay",
+        "--strategy",
+        "slow",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "127",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-127-M01-standard-delay-speed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "delay",
+        "--strategy",
+        "speed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "127",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-127-M01-standard-delay-inflate-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "delay",
+        "--strategy",
+        "inflate",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "127",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-127-M01-standard-delay-matched-navfn-mppi",
+      "args": [
+        "--scene",
+        "M01",
+        "--mission",
+        "standard",
+        "--fault",
+        "delay",
+        "--strategy",
+        "matched",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "127",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-131-M02-closure-clean-adaptive-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "closure",
+        "--fault",
+        "clean",
+        "--strategy",
+        "adaptive",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "131",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-131-M02-closure-clean-slow-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "closure",
+        "--fault",
+        "clean",
+        "--strategy",
+        "slow",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "131",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-131-M02-closure-clean-speed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "closure",
+        "--fault",
+        "clean",
+        "--strategy",
+        "speed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "131",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-131-M02-closure-clean-inflate-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "closure",
+        "--fault",
+        "clean",
+        "--strategy",
+        "inflate",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "131",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-131-M02-closure-clean-matched-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "closure",
+        "--fault",
+        "clean",
+        "--strategy",
+        "matched",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "131",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-131-M02-closure-clean-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "closure",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "131",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-137-M02-door-bias-slow-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "bias",
+        "--strategy",
+        "slow",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "137",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-137-M02-door-bias-speed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "bias",
+        "--strategy",
+        "speed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "137",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-137-M02-door-bias-inflate-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "bias",
+        "--strategy",
+        "inflate",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "137",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-137-M02-door-bias-matched-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "bias",
+        "--strategy",
+        "matched",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "137",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-137-M02-door-bias-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "bias",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "137",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-137-M02-door-bias-adaptive-navfn-mppi",
+      "args": [
+        "--scene",
+        "M02",
+        "--mission",
+        "door",
+        "--fault",
+        "bias",
+        "--strategy",
+        "adaptive",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "137",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-139-M03-hold-a-clean-speed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "speed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "139",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-139-M03-hold-a-clean-inflate-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "inflate",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "139",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-139-M03-hold-a-clean-matched-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "matched",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "139",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-139-M03-hold-a-clean-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "139",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-139-M03-hold-a-clean-adaptive-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "adaptive",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "139",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-139-M03-hold-a-clean-slow-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "slow",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "139",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-149-M03-hold-b-outage-inflate-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-b",
+        "--fault",
+        "outage",
+        "--strategy",
+        "inflate",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "149",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-149-M03-hold-b-outage-matched-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-b",
+        "--fault",
+        "outage",
+        "--strategy",
+        "matched",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "149",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-149-M03-hold-b-outage-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-b",
+        "--fault",
+        "outage",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "149",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-149-M03-hold-b-outage-adaptive-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-b",
+        "--fault",
+        "outage",
+        "--strategy",
+        "adaptive",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "149",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-149-M03-hold-b-outage-slow-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-b",
+        "--fault",
+        "outage",
+        "--strategy",
+        "slow",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "149",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-149-M03-hold-b-outage-speed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-b",
+        "--fault",
+        "outage",
+        "--strategy",
+        "speed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "149",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-151-M03-hold-a-clean-matched-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "matched",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "151",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-151-M03-hold-a-clean-fixed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "fixed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "151",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-151-M03-hold-a-clean-adaptive-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "adaptive",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "151",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-151-M03-hold-a-clean-slow-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "slow",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "151",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-151-M03-hold-a-clean-speed-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "speed",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "151",
+        "--recover"
+      ]
+    },
+    {
+      "id": "study-151-M03-hold-a-clean-inflate-navfn-mppi",
+      "args": [
+        "--scene",
+        "M03",
+        "--mission",
+        "hold-a",
+        "--fault",
+        "clean",
+        "--strategy",
+        "inflate",
+        "--planner",
+        "navfn",
+        "--controller",
+        "mppi",
+        "--seed",
+        "151",
+        "--recover"
+      ]
+    }
+  ],
+  "holdout": {
+    "study-139-M03-hold-a-clean-speed-navfn-mppi": "hold-a",
+    "study-139-M03-hold-a-clean-inflate-navfn-mppi": "hold-a",
+    "study-139-M03-hold-a-clean-matched-navfn-mppi": "hold-a",
+    "study-139-M03-hold-a-clean-fixed-navfn-mppi": "hold-a",
+    "study-139-M03-hold-a-clean-adaptive-navfn-mppi": "hold-a",
+    "study-139-M03-hold-a-clean-slow-navfn-mppi": "hold-a",
+    "study-149-M03-hold-b-outage-inflate-navfn-mppi": "hold-b",
+    "study-149-M03-hold-b-outage-matched-navfn-mppi": "hold-b",
+    "study-149-M03-hold-b-outage-fixed-navfn-mppi": "hold-b",
+    "study-149-M03-hold-b-outage-adaptive-navfn-mppi": "hold-b",
+    "study-149-M03-hold-b-outage-slow-navfn-mppi": "hold-b",
+    "study-149-M03-hold-b-outage-speed-navfn-mppi": "hold-b",
+    "study-151-M03-hold-a-clean-matched-navfn-mppi": "hold-a",
+    "study-151-M03-hold-a-clean-fixed-navfn-mppi": "hold-a",
+    "study-151-M03-hold-a-clean-adaptive-navfn-mppi": "hold-a",
+    "study-151-M03-hold-a-clean-slow-navfn-mppi": "hold-a",
+    "study-151-M03-hold-a-clean-speed-navfn-mppi": "hold-a",
+    "study-151-M03-hold-a-clean-inflate-navfn-mppi": "hold-a"
+  },
+  "routes": {
+    "hold-a": {
+      "points": [
+        [
+          -2.5,
+          0,
+          0
+        ],
+        [
+          2.7,
+          0.35,
+          0.12
+        ]
+      ],
+      "delay_s": 3.2
+    },
+    "hold-b": {
+      "points": [
+        [
+          -2.5,
+          0,
+          0
+        ],
+        [
+          2.25,
+          -0.42,
+          -0.15
+        ]
+      ],
+      "delay_s": 1.8
+    }
+  },
+  "hypothesis": "按分散度和激光年龄分档调节速度上限与双代价地图膨胀半径，能否比固定策略降低失效且保留效率？",
+  "primary": "study 六个任务组等权。全部启动中无接触限时到达率，检查进程、客户端正常、全部目标成功、真值距离和偏航分别≤0.30米和0.30弧度、接触记录为空、末0.5秒里程计至少5帧且线角速度绝对值各小于0.01。75秒仿真单目标，155秒墙钟整次。控制输入失联按 drive_gate.py。失败惩罚75秒。外因中断另报，缺组不作确认。",
+  "threshold": "比 fixed 至少净增1/6，且共同成功的平均用时增幅不超过20%，全任务惩罚均值不升，至少一个共同成功；接触任务数不得增加。与 slow、matched、speed、inflate 分列，未超过简单基线不支持联调必要性。小样本仅限场景描述。",
+  "secondary": "plan 前缀下每图每种子配对。clean 三种配置以 Navfn MPPI 为共同基准，首条路径到达延迟、长度与累计转角、后续计划数、净空和到达率。M01 五种单因素对照同种子 clean，报告误差、失效、恢复时间。其余策略比较只在 study 内。先验不设优胜方向。",
+  "realtime": "plan M01 clean Navfn MPPI fixed 两次各自要求 RTF≥0.9，cmd_vel_nav≥10，drive_cmd≥20，amcl_pose≥10 Hz，仿真与墙钟均满足，不用 TF 替代。区间为接受任务至返回。其余运行分别报告。",
+  "budget": "58次，每次155秒加20秒清理，合计10150秒，单次500MiB，合计29000MiB。算法失败不重试，外部中断原始证据保留，另行登记至多一次补测。达到存储红线停。"
+}
