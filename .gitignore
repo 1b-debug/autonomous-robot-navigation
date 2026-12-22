@@ -1,4 +1,5 @@
 __pycache__/
+.venv/
 rover/.checks/
 *.py[cod]
 build/
@@ -6,4 +7,3 @@ install/
 log/
 *.db
 *.mcap
-

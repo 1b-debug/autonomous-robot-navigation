@@ -1,4 +1,4 @@
-"""Build Rover-01 in Gazebo SDF and ROS URDF from the same dimensions."""
+"""按相同尺寸生成 Rover-01 的 Gazebo SDF 与 ROS URDF。"""
 import argparse
 import json
 import math
@@ -34,7 +34,7 @@ def inertia(link, mass, xyz, diagonal):
 
 
 def part(link, display, name, shape, dims, xyz, color, rpy=ZERO, friction=None):
-    # display is a ROS link with the same origin as its physical counterpart.
+    # 可视化连杆与物理连杆使用相同原点。
     for kind in ('collision', 'visual'):
         item = E(link, kind, name=name + '_' + kind)
         fields(item, pose=vector(xyz + rpy))
@@ -123,7 +123,7 @@ def instruments(body, display, robot, profile):
         return node
 
     imu = E(sensor('imu_link', 'imu', '/imu', (0, 0, .09), 100), 'imu')
-    # Noise injection belongs to the external, seeded degradation layer.
+    # 退化试验的附加噪声由独立节点按种子注入。
     fields(imu, enable_orientation='false')
     part(body, display, 'tower', 'cylinder', (.038, .046), (0, 0, .153), JADE)
     part(body, display, 'scanner', 'cylinder', (.042, .026), (0, 0, .189), NAVY)
@@ -166,7 +166,7 @@ def build(out, profile):
     E(robot, 'link', name='base_footprint')
     body = E(model, 'link', name='base_link')
     display = frame(robot, 'base_link', ZERO, parent='base_footprint')
-    # Lumped chassis, payload and battery. Axle projection is the model origin.
+    # 集中表示车体、载荷与电池。模型原点是轮轴中心在地面的投影。
     x, y, z = BODY
     inertia(body, 6, (-.045, 0, .09),
             tuple(6 * (a*a + b*b) / 12 for a, b in ((y, z), (x, z), (x, y))))
@@ -194,4 +194,3 @@ if __name__ == '__main__':
     parser.add_argument('--profile', choices=('planar', 'cloud', 'rgbd'), required=True)
     args = parser.parse_args()
     build(args.outdir, args.profile)
-

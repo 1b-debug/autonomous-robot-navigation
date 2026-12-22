@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="468" viewBox="0 0 1200 468" role="img" aria-label="同尺度室内场景。办公室直行、对称走廊穿门和移动障碍交叉通道。">
+<defs><pattern id="floor" patternUnits="userSpaceOnUse" width="44" height="44"><path d="M0 44V0H44" fill="none" stroke="#dce5e7" stroke-width="1.5"/></pattern></defs>
+<rect width="1200" height="468" rx="18" fill="#f7f9f8"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#152d39">
+<g transform="translate(208 218)"><text x="-176" y="-165" fill="#15675f" font-size="21" font-weight="bold">M01</text><text x="-101" y="-165" font-size="23" font-weight="bold">办公室</text>
+<rect x="-176" y="-132" width="352" height="264" fill="url(#floor)"/>
+<rect x="-178.64" y="-132.00" width="5.28" height="264.00" rx="1" fill="#294757"/>
+<rect x="173.36" y="-132.00" width="5.28" height="264.00" rx="1" fill="#294757"/>
+<rect x="-176.00" y="-134.64" width="352.00" height="5.28" rx="1" fill="#294757"/>
+<rect x="-176.00" y="129.36" width="154.00" height="5.28" rx="1" fill="#294757"/>
+<rect x="22.00" y="129.36" width="154.00" height="5.28" rx="1" fill="#294757"/>
+<rect x="-22.00" y="130.24" width="44.00" height="3.52" rx="1" fill="#294757"/>
+<rect x="17.60" y="-129.36" width="96.80" height="0.88" rx="1" fill="#294757"/>
+<rect x="-169.62" y="-110.00" width="28.60" height="61.60" rx="1" fill="#7896a4"/>
+<rect x="143.44" y="17.60" width="26.40" height="88.00" rx="1" fill="#7896a4"/>
+<rect x="-105.60" y="-97.24" width="66.00" height="31.68" rx="1" fill="#7896a4"/>
+<rect x="-82.50" y="-58.30" width="19.80" height="19.80" rx="1" fill="#7896a4"/>
+<rect x="-82.50" y="-40.26" width="19.80" height="2.20" rx="1" fill="#7896a4"/>
+<rect x="26.40" y="-101.64" width="66.00" height="31.68" rx="1" fill="#7896a4"/>
+<rect x="49.50" y="-62.70" width="19.80" height="19.80" rx="1" fill="#7896a4"/>
+<rect x="49.50" y="-44.66" width="19.80" height="2.20" rx="1" fill="#7896a4"/>
+<rect x="-41.80" y="58.96" width="66.00" height="31.68" rx="1" fill="#7896a4"/>
+<rect x="-18.70" y="31.90" width="19.80" height="19.80" rx="1" fill="#7896a4"/>
+<rect x="-18.70" y="31.46" width="19.80" height="2.20" rx="1" fill="#7896a4"/>
+<polyline points="-110.00,0.00 105.60,0.00" fill="none" stroke="#067463" stroke-width="3" stroke-dasharray="8 4"/><circle cx="-110" r="11.44" fill="#138573" stroke="#fff" stroke-width="2"/><circle cx="105.6" cy="0" r="8" stroke="#067463" stroke-width="3" fill="white"/>
+<text x="-176" y="172" font-size="18">起点与目标相距 4.9 米</text></g>
+<g transform="translate(600 218)"><text x="-176" y="-165" fill="#15675f" font-size="21" font-weight="bold">M02</text><text x="-101" y="-165" font-size="23" font-weight="bold">对称走廊</text>
+<rect x="-176" y="-132" width="352" height="264" fill="url(#floor)"/>
+<rect x="-178.64" y="-132.00" width="5.28" height="264.00" rx="1" fill="#294757"/>
+<rect x="173.36" y="-132.00" width="5.28" height="264.00" rx="1" fill="#294757"/>
+<rect x="-176.00" y="-134.64" width="352.00" height="5.28" rx="1" fill="#294757"/>
+<rect x="-176.00" y="129.36" width="154.00" height="5.28" rx="1" fill="#294757"/>
+<rect x="22.00" y="129.36" width="154.00" height="5.28" rx="1" fill="#294757"/>
+<rect x="-22.00" y="130.24" width="44.00" height="3.52" rx="1" fill="#294757"/>
+<rect x="17.60" y="-129.36" width="96.80" height="0.88" rx="1" fill="#294757"/>
+<rect x="-169.62" y="-110.00" width="28.60" height="61.60" rx="1" fill="#7896a4"/>
+<rect x="-176.00" y="30.36" width="66.00" height="4.40" rx="1" fill="#294757"/>
+<rect x="-66.00" y="30.36" width="132.00" height="4.40" rx="1" fill="#294757"/>
+<rect x="110.00" y="30.36" width="66.00" height="4.40" rx="1" fill="#294757"/>
+<rect x="-2.20" y="34.76" width="4.40" height="94.60" rx="1" fill="#294757"/>
+<rect x="-162.80" y="74.80" width="35.20" height="44.00" rx="1" fill="#7896a4"/>
+<rect x="127.60" y="74.80" width="35.20" height="44.00" rx="1" fill="#7896a4"/>
+<rect x="-176.00" y="-34.76" width="66.00" height="4.40" rx="1" fill="#294757"/>
+<rect x="-66.00" y="-34.76" width="132.00" height="4.40" rx="1" fill="#294757"/>
+<rect x="110.00" y="-34.76" width="66.00" height="4.40" rx="1" fill="#294757"/>
+<rect x="-2.20" y="-129.36" width="4.40" height="94.60" rx="1" fill="#294757"/>
+<rect x="-141.02" y="-110.00" width="13.42" height="35.20" rx="1" fill="#7896a4"/>
+<rect x="-162.80" y="-118.80" width="35.20" height="8.80" rx="1" fill="#7896a4"/>
+<rect x="127.60" y="-118.80" width="35.20" height="44.00" rx="1" fill="#7896a4"/>
+<polyline points="-110.00,0.00 -88.00,0.00 -88.00,-72.60" fill="none" stroke="#067463" stroke-width="3" stroke-dasharray="8 4"/><circle cx="-110" r="11.44" fill="#138573" stroke="#fff" stroke-width="2"/><circle cx="-88" cy="-72.6" r="8" stroke="#067463" stroke-width="3" fill="white"/>
+<text x="-176" y="172" font-size="18">门宽 1 米，走廊宽 1.38 米</text></g>
+<g transform="translate(992 218)"><text x="-176" y="-165" fill="#15675f" font-size="21" font-weight="bold">M03</text><text x="-101" y="-165" font-size="23" font-weight="bold">交叉通道</text>
+<rect x="-176" y="-132" width="352" height="264" fill="url(#floor)"/>
+<rect x="-178.64" y="-132.00" width="5.28" height="264.00" rx="1" fill="#294757"/>
+<rect x="173.36" y="-132.00" width="5.28" height="264.00" rx="1" fill="#294757"/>
+<rect x="-176.00" y="-134.64" width="352.00" height="5.28" rx="1" fill="#294757"/>
+<rect x="-176.00" y="129.36" width="154.00" height="5.28" rx="1" fill="#294757"/>
+<rect x="22.00" y="129.36" width="154.00" height="5.28" rx="1" fill="#294757"/>
+<rect x="-22.00" y="130.24" width="44.00" height="3.52" rx="1" fill="#294757"/>
+<rect x="17.60" y="-129.36" width="96.80" height="0.88" rx="1" fill="#294757"/>
+<rect x="-169.62" y="-110.00" width="28.60" height="61.60" rx="1" fill="#7896a4"/>
+<rect x="-115.50" y="51.04" width="55.00" height="34.32" rx="1" fill="#7896a4"/>
+<rect x="-97.90" y="90.86" width="19.80" height="19.80" rx="1" fill="#7896a4"/>
+<rect x="60.50" y="51.04" width="55.00" height="34.32" rx="1" fill="#7896a4"/>
+<rect x="78.10" y="90.86" width="19.80" height="19.80" rx="1" fill="#7896a4"/>
+<rect x="-115.50" y="-85.36" width="55.00" height="34.32" rx="1" fill="#7896a4"/>
+<rect x="-97.90" y="-110.66" width="19.80" height="19.80" rx="1" fill="#7896a4"/>
+<rect x="60.50" y="-85.36" width="55.00" height="34.32" rx="1" fill="#7896a4"/>
+<rect x="78.10" y="-110.66" width="19.80" height="19.80" rx="1" fill="#7896a4"/>
+<path d="M0 -72.6V72.6" stroke="#bd501d" stroke-width="3" stroke-dasharray="6 5"/><circle cy="72.6" r="9.68" fill="#bd501d"/>
+<polyline points="-110.00,0.00 118.80,-15.40" fill="none" stroke="#067463" stroke-width="3" stroke-dasharray="8 4"/><circle cx="-110" r="11.44" fill="#138573" stroke="#fff" stroke-width="2"/><circle cx="118.80000000000001" cy="-15.399999999999999" r="8" stroke="#067463" stroke-width="3" fill="white"/>
+<text x="-176" y="172" font-size="18">移动障碍沿橙色虚线往返</text></g>
+<path d="M32 428H120M32 423V433M120 423V433" stroke="#294757" stroke-width="3"/><text x="136" y="435" font-size="17">2 米</text>
+<circle cx="328" cy="428" r="8" fill="#138573"/><text x="350" y="435" font-size="17">起点</text><circle cx="475" cy="428" r="7" fill="white" stroke="#067463" stroke-width="3"/><text x="498" y="435" font-size="17">目标</text>
+<text x="1160" y="435" text-anchor="end" font-size="17" fill="#476170">同尺度俯视图　·　虚线示意任务方向，实际轨迹见回放</text>
+</g></svg>

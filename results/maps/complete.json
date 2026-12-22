@@ -1,0 +1,1121 @@
+{
+  "commit": "fcb8bfb396741031c731f58c87a5c19f223f4177",
+  "plan": "e1f161b9bc529dafb0d5ffb7627cabccb84d85254e795eab3e0eb46ded3745be",
+  "records": [
+    {
+      "id": "planar-71",
+      "seed": 71,
+      "profile": "planar",
+      "exit": 0,
+      "seconds": 62.770996884,
+      "bytes": 751370,
+      "client_exit": 0,
+      "grid": {
+        "ate_xy_rmse_m": 0.006357674047678925,
+        "relative_displacement_rmse_1s_m": 0.004091067326197832,
+        "coverage": 0.9975669099756691,
+        "samples": 410,
+        "cells": 955,
+        "known_area_m2": 37.03750110380352,
+        "unknown_area_m2": 10.265000305920841,
+        "clearance_m": 0.4132717569474492,
+        "max_truth_gap_s": 0.018000000000000682,
+        "swept_clearance_bound_m": 0.4091317569474491,
+        "occupied_to_surface_median_m": 0.018045816347725202,
+        "occupied_to_surface_p95_m": 0.054489511400506285,
+        "deck_contact_samples": 0
+      },
+      "updates": {
+        "scan": {
+          "events": 205,
+          "distinct": 205,
+          "hz": 5.0,
+          "max_gap_s": 0.2010000000000005,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.017999999999998906,
+            0.021000000000000796,
+            0.02400000000000091
+          ]
+        },
+        "pose": {
+          "events": 60,
+          "distinct": 60,
+          "hz": 1.4634146341463414,
+          "max_gap_s": 8.890999999999998,
+          "uncovered_after_1s_s": 14.801,
+          "age_p50_p95_max_s": [
+            0.03300000000000125,
+            0.048150000000001816,
+            0.054000000000002046
+          ]
+        },
+        "map": {
+          "events": 41,
+          "distinct": 41,
+          "hz": 1.0,
+          "max_gap_s": 1.0020000000000024,
+          "uncovered_after_1s_s": 0.02599999999999625,
+          "age_p50_p95_max_s": [
+            0.047999999999998266,
+            0.05100000000000193,
+            0.060000000000002274
+          ]
+        }
+      }
+    },
+    {
+      "id": "cloud-71",
+      "seed": 71,
+      "profile": "cloud",
+      "exit": 0,
+      "seconds": 60.322160663999995,
+      "bytes": 32968548,
+      "client_exit": 0,
+      "grid": {
+        "ate_xy_rmse_m": 0.0006267980876990602,
+        "relative_displacement_rmse_1s_m": 0.00029044630404123216,
+        "coverage": 0.9975669099756691,
+        "samples": 410,
+        "cells": 1135,
+        "known_area_m2": 47.22250140734018,
+        "unknown_area_m2": 17.74250052876771,
+        "clearance_m": 0.4157704960655815,
+        "max_truth_gap_s": 0.021000000000000796,
+        "swept_clearance_bound_m": 0.4109404960655813,
+        "occupied_to_surface_median_m": 0.010000252947211297,
+        "occupied_to_surface_p95_m": 0.059999811872839925,
+        "deck_contact_samples": 0
+      },
+      "updates": {
+        "lidar3d/points": {
+          "events": 205,
+          "distinct": 205,
+          "hz": 5.0,
+          "max_gap_s": 0.2010000000000014,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.030000000000001137,
+            0.036000000000001364,
+            0.051000000000000156
+          ]
+        },
+        "info": {
+          "events": 54,
+          "distinct": 54,
+          "hz": 1.3170731707317074,
+          "max_gap_s": 0.8010000000000019,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.6974999999999998,
+            0.7721999999999984,
+            0.7949999999999999
+          ],
+          "loop_messages": 0,
+          "proximity_messages": 43
+        },
+        "map": {
+          "events": 47,
+          "distinct": 47,
+          "hz": 1.146341463414634,
+          "max_gap_s": 2.827999999999996,
+          "uncovered_after_1s_s": 2.7979999999999956,
+          "age_p50_p95_max_s": [
+            0.7109999999999985,
+            0.7763999999999999,
+            0.7919999999999998
+          ]
+        }
+      },
+      "graph": {
+        "Node": 63,
+        "Feature": 0,
+        "Word": 0,
+        "scan": 63,
+        "image": 0,
+        "depth": 0,
+        "obstacle_cells": 63,
+        "link_types": {
+          "0": 94,
+          "2": 86
+        },
+        "truth_rows": 2592
+      }
+    },
+    {
+      "id": "rgbd-71",
+      "seed": 71,
+      "profile": "rgbd",
+      "exit": 0,
+      "seconds": 60.25374208400001,
+      "bytes": 37945203,
+      "client_exit": 0,
+      "grid": {
+        "ate_xy_rmse_m": 0.07046046463502531,
+        "relative_displacement_rmse_1s_m": 0.021319059675902714,
+        "coverage": 0.9975669099756691,
+        "samples": 410,
+        "cells": 964,
+        "known_area_m2": 47.87000142663718,
+        "unknown_area_m2": 16.03000047773123,
+        "clearance_m": 0.4132406610582391,
+        "max_truth_gap_s": 0.021000000000000796,
+        "swept_clearance_bound_m": 0.4084106610582389,
+        "occupied_to_surface_median_m": 0.02393592499196523,
+        "occupied_to_surface_p95_m": 0.04393593542277813,
+        "deck_contact_samples": 0
+      },
+      "updates": {
+        "rgbd/image": {
+          "events": 410,
+          "distinct": 410,
+          "hz": 10.0,
+          "max_gap_s": 0.10200000000000387,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.015000000000000568,
+            0.018000000000000682,
+            0.02400000000000091
+          ]
+        },
+        "rgbd/depth_image": {
+          "events": 410,
+          "distinct": 410,
+          "hz": 10.0,
+          "max_gap_s": 0.10200000000000387,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.012000000000000455,
+            0.015000000000000568,
+            0.018000000000000682
+          ]
+        },
+        "info": {
+          "events": 88,
+          "distinct": 88,
+          "hz": 2.1463414634146343,
+          "max_gap_s": 0.6989999999999981,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.4350000000000005,
+            0.5267999999999992,
+            0.6749999999999972
+          ],
+          "loop_messages": 1,
+          "proximity_messages": 0
+        },
+        "map": {
+          "events": 74,
+          "distinct": 74,
+          "hz": 1.8048780487804879,
+          "max_gap_s": 1.8780000000000001,
+          "uncovered_after_1s_s": 3.2029999999999994,
+          "age_p50_p95_max_s": [
+            0.4350000000000005,
+            0.5331000000000001,
+            0.671999999999997
+          ]
+        }
+      },
+      "graph": {
+        "Node": 99,
+        "Feature": 3097,
+        "Word": 580,
+        "scan": 0,
+        "image": 99,
+        "depth": 99,
+        "obstacle_cells": 99,
+        "link_types": {
+          "0": 146,
+          "1": 26
+        },
+        "truth_rows": 2586
+      }
+    },
+    {
+      "id": "cloud-83",
+      "seed": 83,
+      "profile": "cloud",
+      "exit": 0,
+      "seconds": 62.73693351600002,
+      "bytes": 34935198,
+      "client_exit": 0,
+      "grid": {
+        "ate_xy_rmse_m": 0.0005576398872313926,
+        "relative_displacement_rmse_1s_m": 0.0002199439395790391,
+        "coverage": 0.9975669099756691,
+        "samples": 410,
+        "cells": 1100,
+        "known_area_m2": 47.20500140681864,
+        "unknown_area_m2": 17.76000052928925,
+        "clearance_m": 0.4157407695154096,
+        "max_truth_gap_s": 0.021000000000000796,
+        "swept_clearance_bound_m": 0.41091076951540945,
+        "occupied_to_surface_median_m": 0.010000127777457235,
+        "occupied_to_surface_p95_m": 0.05999972246587276,
+        "deck_contact_samples": 0
+      },
+      "updates": {
+        "lidar3d/points": {
+          "events": 205,
+          "distinct": 205,
+          "hz": 5.0,
+          "max_gap_s": 0.2010000000000005,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.030000000000001137,
+            0.03600000000000101,
+            0.04499999999999993
+          ]
+        },
+        "info": {
+          "events": 54,
+          "distinct": 54,
+          "hz": 1.3170731707317074,
+          "max_gap_s": 0.8010000000000019,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.7049999999999983,
+            0.76605,
+            0.7950000000000017
+          ],
+          "loop_messages": 0,
+          "proximity_messages": 43
+        },
+        "map": {
+          "events": 47,
+          "distinct": 47,
+          "hz": 1.146341463414634,
+          "max_gap_s": 2.293999999999997,
+          "uncovered_after_1s_s": 2.598999999999993,
+          "age_p50_p95_max_s": [
+            0.7110000000000003,
+            0.7640999999999992,
+            0.7920000000000016
+          ]
+        }
+      },
+      "graph": {
+        "Node": 67,
+        "Feature": 0,
+        "Word": 0,
+        "scan": 67,
+        "image": 0,
+        "depth": 0,
+        "obstacle_cells": 67,
+        "link_types": {
+          "0": 94,
+          "2": 86
+        },
+        "truth_rows": 2725
+      }
+    },
+    {
+      "id": "rgbd-83",
+      "seed": 83,
+      "profile": "rgbd",
+      "exit": 0,
+      "seconds": 62.28978693100004,
+      "bytes": 39203891,
+      "original_exit": "interrupted",
+      "supplement": "915c0a12e73dac918dd502c5770f35ff7c050db047dd988535e5c933af954f3b",
+      "client_exit": 0,
+      "grid": {
+        "ate_xy_rmse_m": 0.06784110498647924,
+        "relative_displacement_rmse_1s_m": 0.017075352957980672,
+        "coverage": 0.9975669099756691,
+        "samples": 410,
+        "cells": 863,
+        "known_area_m2": 47.74000142276288,
+        "unknown_area_m2": 16.160000481605532,
+        "clearance_m": 0.41573717776424723,
+        "max_truth_gap_s": 0.018000000000000682,
+        "swept_clearance_bound_m": 0.4115971777642471,
+        "occupied_to_surface_median_m": 0.012269831672310827,
+        "occupied_to_surface_p95_m": 0.05704712919890881,
+        "deck_contact_samples": 0
+      },
+      "updates": {
+        "rgbd/image": {
+          "events": 410,
+          "distinct": 410,
+          "hz": 10.0,
+          "max_gap_s": 0.10200000000000387,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.015000000000000568,
+            0.021000000000000796,
+            0.02400000000000091
+          ]
+        },
+        "rgbd/depth_image": {
+          "events": 410,
+          "distinct": 410,
+          "hz": 10.0,
+          "max_gap_s": 0.10200000000000387,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.012000000000000455,
+            0.015000000000000568,
+            0.021000000000000796
+          ]
+        },
+        "info": {
+          "events": 89,
+          "distinct": 89,
+          "hz": 2.1707317073170733,
+          "max_gap_s": 0.6990000000000052,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.42600000000000193,
+            0.5376000000000007,
+            0.6990000000000052
+          ],
+          "loop_messages": 5,
+          "proximity_messages": 0
+        },
+        "map": {
+          "events": 74,
+          "distinct": 74,
+          "hz": 1.8048780487804879,
+          "max_gap_s": 2.5700000000000003,
+          "uncovered_after_1s_s": 3.699000000000007,
+          "age_p50_p95_max_s": [
+            0.4245000000000019,
+            0.5400000000000009,
+            0.6960000000000051
+          ]
+        }
+      },
+      "graph": {
+        "Node": 102,
+        "Feature": 3264,
+        "Word": 624,
+        "scan": 0,
+        "image": 102,
+        "depth": 102,
+        "obstacle_cells": 102,
+        "link_types": {
+          "0": 148,
+          "1": 27
+        },
+        "truth_rows": 2699
+      }
+    },
+    {
+      "id": "planar-83",
+      "seed": 83,
+      "profile": "planar",
+      "exit": 0,
+      "seconds": 62.746253862,
+      "bytes": 749259,
+      "client_exit": 0,
+      "grid": {
+        "ate_xy_rmse_m": 0.0148098689268797,
+        "relative_displacement_rmse_1s_m": 0.004792777734965203,
+        "coverage": 0.9975669099756691,
+        "samples": 410,
+        "cells": 938,
+        "known_area_m2": 37.09250110544265,
+        "unknown_area_m2": 10.907500325068835,
+        "clearance_m": 0.41577273815700344,
+        "max_truth_gap_s": 0.021000000000000796,
+        "swept_clearance_bound_m": 0.4109427381570033,
+        "occupied_to_surface_median_m": 0.024613396467253634,
+        "occupied_to_surface_p95_m": 0.05486424636776732,
+        "deck_contact_samples": 0
+      },
+      "updates": {
+        "scan": {
+          "events": 205,
+          "distinct": 205,
+          "hz": 5.0,
+          "max_gap_s": 0.20100000000000406,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.017999999999993577,
+            0.021000000000000796,
+            0.027000000000001023
+          ]
+        },
+        "pose": {
+          "events": 60,
+          "distinct": 60,
+          "hz": 1.4634146341463414,
+          "max_gap_s": 8.851999999999997,
+          "uncovered_after_1s_s": 14.797999999999995,
+          "age_p50_p95_max_s": [
+            0.03300000000000125,
+            0.051000000000000247,
+            0.05700000000000216
+          ]
+        },
+        "map": {
+          "events": 41,
+          "distinct": 41,
+          "hz": 1.0,
+          "max_gap_s": 1.0020000000000024,
+          "uncovered_after_1s_s": 0.028000000000003133,
+          "age_p50_p95_max_s": [
+            0.07200000000000273,
+            0.07799999999999585,
+            0.0779999999999994
+          ]
+        }
+      }
+    },
+    {
+      "id": "rgbd-97",
+      "seed": 97,
+      "profile": "rgbd",
+      "exit": 0,
+      "seconds": 62.23098605100006,
+      "bytes": 39296833,
+      "client_exit": 0,
+      "grid": {
+        "ate_xy_rmse_m": 0.07366426581836288,
+        "relative_displacement_rmse_1s_m": 0.0059402039826396014,
+        "coverage": 0.9975669099756691,
+        "samples": 410,
+        "cells": 892,
+        "known_area_m2": 48.39750144235791,
+        "unknown_area_m2": 22.19500066146255,
+        "clearance_m": 0.41573806891023646,
+        "max_truth_gap_s": 0.018000000000000682,
+        "swept_clearance_bound_m": 0.4115980689102363,
+        "occupied_to_surface_median_m": 0.02499992810189719,
+        "occupied_to_surface_p95_m": 0.14000001601874829,
+        "deck_contact_samples": 0
+      },
+      "updates": {
+        "rgbd/image": {
+          "events": 410,
+          "distinct": 410,
+          "hz": 10.0,
+          "max_gap_s": 0.10200000000000387,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.015000000000000568,
+            0.020999999999995644,
+            0.027000000000001023
+          ]
+        },
+        "rgbd/depth_image": {
+          "events": 410,
+          "distinct": 410,
+          "hz": 10.0,
+          "max_gap_s": 0.10200000000000387,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.012000000000000455,
+            0.015000000000000568,
+            0.018000000000000682
+          ]
+        },
+        "info": {
+          "events": 89,
+          "distinct": 89,
+          "hz": 2.1707317073170733,
+          "max_gap_s": 0.6000000000000014,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.43199999999999505,
+            0.5249999999999997,
+            0.5670000000000002
+          ],
+          "loop_messages": 0,
+          "proximity_messages": 0
+        },
+        "map": {
+          "events": 73,
+          "distinct": 73,
+          "hz": 1.7804878048780488,
+          "max_gap_s": 2.558,
+          "uncovered_after_1s_s": 4.103999999999993,
+          "age_p50_p95_max_s": [
+            0.43799999999999883,
+            0.5250000000000004,
+            0.5670000000000002
+          ]
+        }
+      },
+      "graph": {
+        "Node": 102,
+        "Feature": 3289,
+        "Word": 620,
+        "scan": 0,
+        "image": 102,
+        "depth": 102,
+        "obstacle_cells": 102,
+        "link_types": {
+          "0": 146,
+          "1": 24
+        },
+        "truth_rows": 2702
+      }
+    },
+    {
+      "id": "planar-97",
+      "seed": 97,
+      "profile": "planar",
+      "exit": 0,
+      "seconds": 61.253507958,
+      "bytes": 743551,
+      "client_exit": 0,
+      "grid": {
+        "ate_xy_rmse_m": 0.006949377231772903,
+        "relative_displacement_rmse_1s_m": 0.003062376251490567,
+        "coverage": 0.9975669099756691,
+        "samples": 410,
+        "cells": 813,
+        "known_area_m2": 36.69750109367073,
+        "unknown_area_m2": 10.605000316053632,
+        "clearance_m": 0.4157407695051468,
+        "max_truth_gap_s": 0.02099999999999902,
+        "swept_clearance_bound_m": 0.41091076950514704,
+        "occupied_to_surface_median_m": 0.02687296764794539,
+        "occupied_to_surface_p95_m": 0.04687303544822885,
+        "deck_contact_samples": 0
+      },
+      "updates": {
+        "scan": {
+          "events": 205,
+          "distinct": 205,
+          "hz": 5.0,
+          "max_gap_s": 0.2010000000000014,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.015000000000000568,
+            0.021000000000000796,
+            0.027000000000001023
+          ]
+        },
+        "pose": {
+          "events": 60,
+          "distinct": 60,
+          "hz": 1.4634146341463414,
+          "max_gap_s": 8.801000000000002,
+          "uncovered_after_1s_s": 14.801000000000002,
+          "age_p50_p95_max_s": [
+            0.03300000000000125,
+            0.05100000000000193,
+            0.054000000000002046
+          ]
+        },
+        "map": {
+          "events": 41,
+          "distinct": 41,
+          "hz": 1.0,
+          "max_gap_s": 1.0020000000000024,
+          "uncovered_after_1s_s": 0.026000000000006906,
+          "age_p50_p95_max_s": [
+            0.18599999999999994,
+            0.19200000000000017,
+            0.19200000000000017
+          ]
+        }
+      }
+    },
+    {
+      "id": "cloud-97",
+      "seed": 97,
+      "profile": "cloud",
+      "exit": 0,
+      "seconds": 62.282015011,
+      "bytes": 34468339,
+      "client_exit": 0,
+      "grid": {
+        "ate_xy_rmse_m": 0.0003966064553680094,
+        "relative_displacement_rmse_1s_m": 0.00025557771683813626,
+        "coverage": 0.9975669099756691,
+        "samples": 410,
+        "cells": 1146,
+        "known_area_m2": 47.20000140666963,
+        "unknown_area_m2": 17.76500052943826,
+        "clearance_m": 0.41063212847816444,
+        "max_truth_gap_s": 0.021000000000000796,
+        "swept_clearance_bound_m": 0.40580212847816427,
+        "occupied_to_surface_median_m": 0.010000252947211297,
+        "occupied_to_surface_p95_m": 0.059999811872839925,
+        "deck_contact_samples": 0
+      },
+      "updates": {
+        "lidar3d/points": {
+          "events": 205,
+          "distinct": 205,
+          "hz": 5.0,
+          "max_gap_s": 0.2010000000000023,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.030000000000001137,
+            0.0390000000000013,
+            0.05400000000000027
+          ]
+        },
+        "info": {
+          "events": 55,
+          "distinct": 55,
+          "hz": 1.3414634146341464,
+          "max_gap_s": 0.8010000000000037,
+          "uncovered_after_1s_s": 0.0,
+          "age_p50_p95_max_s": [
+            0.7020000000000053,
+            0.7650000000000006,
+            0.7860000000000014
+          ],
+          "loop_messages": 0,
+          "proximity_messages": 42
+        },
+        "map": {
+          "events": 46,
+          "distinct": 46,
+          "hz": 1.1219512195121952,
+          "max_gap_s": 2.777000000000001,
+          "uncovered_after_1s_s": 3.397000000000004,
+          "age_p50_p95_max_s": [
+            0.7140000000000022,
+            0.7642500000000005,
+            0.7830000000000013
+          ]
+        }
+      },
+      "graph": {
+        "Node": 66,
+        "Feature": 0,
+        "Word": 0,
+        "scan": 66,
+        "image": 0,
+        "depth": 0,
+        "obstacle_cells": 66,
+        "link_types": {
+          "0": 92,
+          "2": 84
+        },
+        "truth_rows": 2704
+      }
+    }
+  ],
+  "groups": [
+    {
+      "seed": 71,
+      "common_samples": 410,
+      "total": 410,
+      "runs": [
+        {
+          "run": "planar-71",
+          "profile": "planar",
+          "seed": 71,
+          "valid_ratio": 1.0,
+          "missing_s": 0.0,
+          "truth_missing": 0,
+          "wheel_missing": 0,
+          "last_map_age_s": 0.9030000000000058,
+          "tf_age_p50_p95_max_s": [
+            0.021000000000000796,
+            0.036000000000001364,
+            0.045999999999999375
+          ],
+          "wheel_receive_rtf": 0.9997566211072543,
+          "slam": {
+            "ate_m": 0.006357674047679003,
+            "max_m": 0.011540615256657727,
+            "yaw_rmse_rad": 0.01700644811482867,
+            "rpe_1s_m": 0.004280011660956345,
+            "rpe_1s_rad": 0.007299862723440085,
+            "pairs": 400
+          },
+          "wheel": {
+            "ate_m": 0.07371194115849727,
+            "max_m": 0.13206710419776718,
+            "yaw_rmse_rad": 0.03786422428523934,
+            "rpe_1s_m": 2.273962941806069e-05,
+            "rpe_1s_rad": 0.003980215837913352,
+            "pairs": 400
+          },
+          "own_grid_slam": {
+            "ate_m": 0.006357674047679003,
+            "max_m": 0.011540615256657727,
+            "yaw_rmse_rad": 0.01700644811482867,
+            "rpe_1s_m": 0.004280011660956345,
+            "rpe_1s_rad": 0.007299862723440085,
+            "pairs": 400
+          },
+          "delta_m": -0.06735426711081827
+        },
+        {
+          "run": "cloud-71",
+          "profile": "cloud",
+          "seed": 71,
+          "valid_ratio": 1.0,
+          "missing_s": 0.0,
+          "truth_missing": 0,
+          "wheel_missing": 0,
+          "last_map_age_s": 2.837999999999994,
+          "tf_age_p50_p95_max_s": [
+            0.02099999999999902,
+            0.036000000000001364,
+            0.04499999999999993
+          ],
+          "wheel_receive_rtf": 0.9993303731036588,
+          "slam": {
+            "ate_m": 0.0006267980876990709,
+            "max_m": 0.0016232853740101674,
+            "yaw_rmse_rad": 0.00610378393055391,
+            "rpe_1s_m": 0.00039417749520338275,
+            "rpe_1s_rad": 0.003026840322758674,
+            "pairs": 400
+          },
+          "wheel": {
+            "ate_m": 0.07363433781172364,
+            "max_m": 0.13194869001521214,
+            "yaw_rmse_rad": 0.03778693779728058,
+            "rpe_1s_m": 2.337474967963527e-05,
+            "rpe_1s_rad": 0.003970376218398348,
+            "pairs": 400
+          },
+          "own_grid_slam": {
+            "ate_m": 0.0006267980876990709,
+            "max_m": 0.0016232853740101674,
+            "yaw_rmse_rad": 0.00610378393055391,
+            "rpe_1s_m": 0.00039417749520338275,
+            "rpe_1s_rad": 0.003026840322758674,
+            "pairs": 400
+          },
+          "delta_m": -0.07300753972402457
+        },
+        {
+          "run": "rgbd-71",
+          "profile": "rgbd",
+          "seed": 71,
+          "valid_ratio": 1.0,
+          "missing_s": 0.0,
+          "truth_missing": 0,
+          "wheel_missing": 0,
+          "last_map_age_s": 1.631999999999998,
+          "tf_age_p50_p95_max_s": [
+            0.020999999999997243,
+            0.03599999999999959,
+            0.03900000000000148
+          ],
+          "wheel_receive_rtf": 1.0000135056754735,
+          "slam": {
+            "ate_m": 0.07046046463502562,
+            "max_m": 0.13203405481543531,
+            "yaw_rmse_rad": 0.03560418042159508,
+            "rpe_1s_m": 0.020474106681461064,
+            "rpe_1s_rad": 0.011226300426028742,
+            "pairs": 400
+          },
+          "wheel": {
+            "ate_m": 0.07368195644036905,
+            "max_m": 0.13203405481543531,
+            "yaw_rmse_rad": 0.037805834561816076,
+            "rpe_1s_m": 2.1837158326916533e-05,
+            "rpe_1s_rad": 0.003970038041663785,
+            "pairs": 400
+          },
+          "own_grid_slam": {
+            "ate_m": 0.07046046463502562,
+            "max_m": 0.13203405481543531,
+            "yaw_rmse_rad": 0.03560418042159508,
+            "rpe_1s_m": 0.020474106681461064,
+            "rpe_1s_rad": 0.011226300426028742,
+            "pairs": 400
+          },
+          "delta_m": -0.0032214918053434377
+        }
+      ]
+    },
+    {
+      "seed": 83,
+      "common_samples": 410,
+      "total": 410,
+      "runs": [
+        {
+          "run": "cloud-83",
+          "profile": "cloud",
+          "seed": 83,
+          "valid_ratio": 1.0,
+          "missing_s": 0.0,
+          "truth_missing": 0,
+          "wheel_missing": 0,
+          "last_map_age_s": 2.2979999999999947,
+          "tf_age_p50_p95_max_s": [
+            0.020999999999997243,
+            0.036000000000001364,
+            0.03900000000000148
+          ],
+          "wheel_receive_rtf": 0.9989249149003117,
+          "slam": {
+            "ate_m": 0.0005576398872313827,
+            "max_m": 0.0012270443016460062,
+            "yaw_rmse_rad": 0.0058613794774427025,
+            "rpe_1s_m": 0.0002917509962283036,
+            "rpe_1s_rad": 0.002810093361136635,
+            "pairs": 400
+          },
+          "wheel": {
+            "ate_m": 0.07365162174486775,
+            "max_m": 0.1319486782390631,
+            "yaw_rmse_rad": 0.0377216402188626,
+            "rpe_1s_m": 2.1749360140548322e-05,
+            "rpe_1s_rad": 0.00396983870468816,
+            "pairs": 400
+          },
+          "own_grid_slam": {
+            "ate_m": 0.0005576398872313827,
+            "max_m": 0.0012270443016460062,
+            "yaw_rmse_rad": 0.0058613794774427025,
+            "rpe_1s_m": 0.0002917509962283036,
+            "rpe_1s_rad": 0.002810093361136635,
+            "pairs": 400
+          },
+          "delta_m": -0.07309398185763637
+        },
+        {
+          "run": "rgbd-83",
+          "profile": "rgbd",
+          "seed": 83,
+          "valid_ratio": 1.0,
+          "missing_s": 0.0,
+          "truth_missing": 0,
+          "wheel_missing": 0,
+          "last_map_age_s": 2.574000000000005,
+          "tf_age_p50_p95_max_s": [
+            0.02099999999999813,
+            0.036000000000001364,
+            0.03900000000000148
+          ],
+          "wheel_receive_rtf": 0.9999970404244077,
+          "slam": {
+            "ate_m": 0.06784110498647936,
+            "max_m": 0.13194867824466683,
+            "yaw_rmse_rad": 0.03347237667185436,
+            "rpe_1s_m": 0.01600936432721984,
+            "rpe_1s_rad": 0.010521931088874116,
+            "pairs": 400
+          },
+          "wheel": {
+            "ate_m": 0.07365162963583333,
+            "max_m": 0.13194867824466683,
+            "yaw_rmse_rad": 0.037722169915116906,
+            "rpe_1s_m": 2.1912711774437614e-05,
+            "rpe_1s_rad": 0.003968880805878127,
+            "pairs": 400
+          },
+          "own_grid_slam": {
+            "ate_m": 0.06784110498647936,
+            "max_m": 0.13194867824466683,
+            "yaw_rmse_rad": 0.03347237667185436,
+            "rpe_1s_m": 0.01600936432721984,
+            "rpe_1s_rad": 0.010521931088874116,
+            "pairs": 400
+          },
+          "delta_m": -0.005810524649353971
+        },
+        {
+          "run": "planar-83",
+          "profile": "planar",
+          "seed": 83,
+          "valid_ratio": 1.0,
+          "missing_s": 0.0,
+          "truth_missing": 0,
+          "wheel_missing": 0,
+          "last_map_age_s": 0.25500000000000256,
+          "tf_age_p50_p95_max_s": [
+            0.021000000000000796,
+            0.036000000000001364,
+            0.04899999999999949
+          ],
+          "wheel_receive_rtf": 0.9999102072640854,
+          "slam": {
+            "ate_m": 0.01480986892687963,
+            "max_m": 0.0273976908225079,
+            "yaw_rmse_rad": 0.019363615942213627,
+            "rpe_1s_m": 0.004935037771643111,
+            "rpe_1s_rad": 0.007691397774310249,
+            "pairs": 400
+          },
+          "wheel": {
+            "ate_m": 0.07365162298313697,
+            "max_m": 0.13194867824016504,
+            "yaw_rmse_rad": 0.03772103559607103,
+            "rpe_1s_m": 2.1886799623637395e-05,
+            "rpe_1s_rad": 0.003966692904986716,
+            "pairs": 400
+          },
+          "own_grid_slam": {
+            "ate_m": 0.01480986892687963,
+            "max_m": 0.0273976908225079,
+            "yaw_rmse_rad": 0.019363615942213627,
+            "rpe_1s_m": 0.004935037771643111,
+            "rpe_1s_rad": 0.007691397774310249,
+            "pairs": 400
+          },
+          "delta_m": -0.05884175405625734
+        }
+      ]
+    },
+    {
+      "seed": 97,
+      "common_samples": 410,
+      "total": 410,
+      "runs": [
+        {
+          "run": "rgbd-97",
+          "profile": "rgbd",
+          "seed": 97,
+          "valid_ratio": 1.0,
+          "missing_s": 0.0,
+          "truth_missing": 0,
+          "wheel_missing": 0,
+          "last_map_age_s": 2.5619999999999976,
+          "tf_age_p50_p95_max_s": [
+            0.02099999999999813,
+            0.036000000000001364,
+            0.03900000000000148
+          ],
+          "wheel_receive_rtf": 0.9999864367786387,
+          "slam": {
+            "ate_m": 0.07366426581836318,
+            "max_m": 0.13198170621718597,
+            "yaw_rmse_rad": 0.03773103553160463,
+            "rpe_1s_m": 0.00010544177915730458,
+            "rpe_1s_rad": 0.0039923930107098535,
+            "pairs": 400
+          },
+          "wheel": {
+            "ate_m": 0.07366429859356506,
+            "max_m": 0.13198170621718597,
+            "yaw_rmse_rad": 0.03772075923693152,
+            "rpe_1s_m": 2.1873330640881616e-05,
+            "rpe_1s_rad": 0.0039656641629457375,
+            "pairs": 400
+          },
+          "own_grid_slam": {
+            "ate_m": 0.07366426581836318,
+            "max_m": 0.13198170621718597,
+            "yaw_rmse_rad": 0.03773103553160463,
+            "rpe_1s_m": 0.00010544177915730458,
+            "rpe_1s_rad": 0.0039923930107098535,
+            "pairs": 400
+          },
+          "delta_m": -3.277520188582628e-08
+        },
+        {
+          "run": "planar-97",
+          "profile": "planar",
+          "seed": 97,
+          "valid_ratio": 1.0,
+          "missing_s": 0.0,
+          "truth_missing": 0,
+          "wheel_missing": 0,
+          "last_map_age_s": 0.20400000000000063,
+          "tf_age_p50_p95_max_s": [
+            0.021000000000000796,
+            0.036000000000001364,
+            0.04299999999999926
+          ],
+          "wheel_receive_rtf": 0.9997423988598245,
+          "slam": {
+            "ate_m": 0.006949377231772816,
+            "max_m": 0.011461039157605508,
+            "yaw_rmse_rad": 0.017746925443649413,
+            "rpe_1s_m": 0.0034199125010212898,
+            "rpe_1s_rad": 0.008327095017599937,
+            "pairs": 400
+          },
+          "wheel": {
+            "ate_m": 0.07365162503943201,
+            "max_m": 0.1319486782473873,
+            "yaw_rmse_rad": 0.037722231987087344,
+            "rpe_1s_m": 2.2168337148113466e-05,
+            "rpe_1s_rad": 0.003970691030658247,
+            "pairs": 400
+          },
+          "own_grid_slam": {
+            "ate_m": 0.006949377231772816,
+            "max_m": 0.011461039157605508,
+            "yaw_rmse_rad": 0.017746925443649413,
+            "rpe_1s_m": 0.0034199125010212898,
+            "rpe_1s_rad": 0.008327095017599937,
+            "pairs": 400
+          },
+          "delta_m": -0.0667022478076592
+        },
+        {
+          "run": "cloud-97",
+          "profile": "cloud",
+          "seed": 97,
+          "valid_ratio": 1.0,
+          "missing_s": 0.0,
+          "truth_missing": 0,
+          "wheel_missing": 0,
+          "last_map_age_s": 2.789999999999999,
+          "tf_age_p50_p95_max_s": [
+            0.020999999999997243,
+            0.036000000000001364,
+            0.03900000000000148
+          ],
+          "wheel_receive_rtf": 0.9989898481331143,
+          "slam": {
+            "ate_m": 0.0003966064553680163,
+            "max_m": 0.0014665885560615037,
+            "yaw_rmse_rad": 0.006023708543897515,
+            "rpe_1s_m": 0.0003446018780482372,
+            "rpe_1s_rad": 0.003012851710316004,
+            "pairs": 400
+          },
+          "wheel": {
+            "ate_m": 0.07408390004970608,
+            "max_m": 0.132681618961871,
+            "yaw_rmse_rad": 0.03782071256732002,
+            "rpe_1s_m": 1.9181572094655847e-05,
+            "rpe_1s_rad": 0.003971190477149862,
+            "pairs": 400
+          },
+          "own_grid_slam": {
+            "ate_m": 0.0003966064553680163,
+            "max_m": 0.0014665885560615037,
+            "yaw_rmse_rad": 0.006023708543897515,
+            "rpe_1s_m": 0.0003446018780482372,
+            "rpe_1s_rad": 0.003012851710316004,
+            "pairs": 400
+          },
+          "delta_m": -0.07368729359433807
+        }
+      ]
+    }
+  ],
+  "interpretation": "补测描述",
+  "attempts": 10,
+  "verdict": {
+    "planar": {
+      "slots": 3,
+      "attempts": 3,
+      "valid": 3,
+      "relative_time": 1.0,
+      "delta_m": -0.06429942299157827,
+      "eligible": true,
+      "numeric_threshold": true
+    },
+    "cloud": {
+      "slots": 3,
+      "attempts": 3,
+      "valid": 3,
+      "relative_time": 0.9923454317853593,
+      "delta_m": -0.07326293839199967,
+      "eligible": true,
+      "numeric_threshold": true
+    },
+    "rgbd": {
+      "slots": 3,
+      "attempts": 4,
+      "valid": 3,
+      "relative_time": 0.9893117977789896,
+      "delta_m": -0.003010683076633098,
+      "eligible": true,
+      "numeric_threshold": false
+    }
+  }
+}

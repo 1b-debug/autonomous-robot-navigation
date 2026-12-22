@@ -36,8 +36,17 @@ def manifest(folder):
 
 def monitor(p):
     status=Path('/proc/meminfo').read_text().splitlines()
-    return dict(pid=p.pid,utc=utc(),**{s.split(':')[0]:int(s.split()[1]) for s in status
+    cpu=Path('/proc/stat').read_text().splitlines()[0].split()[1:9]
+    vm={s.split()[0]:int(s.split()[1]) for s in Path('/proc/vmstat').read_text().splitlines()
+        if s.split()[0] in ('pswpin','pswpout','oom_kill')}
+    return dict(pid=p.pid,utc=utc(),cpu_ticks=list(map(int,cpu)),**vm,**{s.split(':')[0]:int(s.split()[1]) for s in status
                 if s.startswith(('MemAvailable:','SwapFree:'))})
+
+def environment(root,plan):
+    if 'environment' in plan:
+        packages=subprocess.check_output(['dpkg-query','-W','-f=${Package}\t${Version}\n'])
+        if sha(root/'environment.tsv')!=plan['environment'] or hashlib.sha256(packages).hexdigest()!=plan['environment']:
+            raise RuntimeError('依赖清单已变')
 
 def run(root,plan,interrupt):
     if interrupt and plan['phase']!='development':
@@ -47,6 +56,8 @@ def run(root,plan,interrupt):
     key=sha(root/'plan.json')
     rows=[]
     for job in plan['runs']:
+        if (root/'stop').exists():
+            raise RuntimeError('批次停止标志')
         name=job['id']
         if not name.isascii() or not name.replace('-','').isalnum():
             raise ValueError(name)
@@ -58,6 +69,9 @@ def run(root,plan,interrupt):
                 raise ValueError('摘要不符，保留现场 '+name)
             print('核对后跳过',name,flush=True)
         else:
+            environment(root,plan)
+            if sum(r['seconds'] for r in rows)+plan['timeout_s']+20>len(plan['runs'])*(plan['timeout_s']+20):
+                raise RuntimeError('批次时间不足')
             if out.exists() or (root/(name+'.start')).exists():
                 raise RuntimeError('存在未结算尝试，核对进程并另行登记 '+name)
             for file,h in plan['inputs'].items():
@@ -78,12 +92,19 @@ def run(root,plan,interrupt):
                         beat=monitor(p)
                         beat['elapsed_s']=time.monotonic()-start
                         print(json.dumps(beat),file=beats,flush=True)
-                        if beat['elapsed_s']>plan['timeout_s']:
+                        remaining=plan['timeout_s']-(time.monotonic()-start)
+                        try:
+                            size=sum(f.stat().st_size for f in out.iterdir() if f.is_file())
+                        except FileNotFoundError:
+                            size=0
+                        if size>490*2**20:
+                            (root/'stop').write_text('空间预警')
+                        if remaining<=0 or (root/'stop').exists():
                             p.terminate()
                             p.wait(timeout=20)
                             break
                         try:
-                            p.wait(timeout=2)
+                            p.wait(timeout=min(2,remaining))
                         except subprocess.TimeoutExpired:
                             pass
                 finally:
@@ -94,7 +115,15 @@ def run(root,plan,interrupt):
                 raise RuntimeError('缺少退出证据 '+name)
             record=dict(id=name,plan=key,utc=begin,end=utc(),seconds=time.monotonic()-start,
                         returncode=p.returncode,files=manifest(out))
+            record['bytes']=sum((out/f).stat().st_size for f in record['files'])
+            record['client_exit']=int((out/'exit').read_text())
             save(receipt,record)
+            environment(root,plan)
+            if record['seconds']>plan['timeout_s']+20:
+                raise RuntimeError('单次超出含清理总预算')
+            if record['bytes']>500*2**20:
+                (root/'stop').write_text('单次空间超限')
+                raise RuntimeError('超过单次空间预算')
             if interrupt:
                 print('受控中断，已落盘，索引未刷新',name,flush=True)
                 return 75

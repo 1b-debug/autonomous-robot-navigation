@@ -16,6 +16,11 @@ def layout(name):
                 shell.append(box(f'w_{side}_{i}',x,side*.74,width,.1,2.5,'0.67 0.7 0.74'))
             shell.append(box(f'div_{side}',0,side*1.865,.1,2.15,2.5,'0.61 0.63 0.7'))
             for x in (-3.3,3.3):
+                if side==1 and x<0:
+                    # 与高柜相交的部分已经由高柜覆盖。仅保留外侧两块，外轮廓不变。
+                    shell.append(box('cabinet_1_-3',-3.0525,2.1,.305,.8,.9,'0.49 0.31 0.15'))
+                    shell.append(box('cabinet_1_-3_top',-3.3,2.6,.8,.2,.9,'0.49 0.31 0.15'))
+                    continue
                 shell.append(box(f'cabinet_{side}_{int(x)}',x,side*2.2,.8,1,.9,'0.49 0.31 0.15'))
     elif name=='M03':
         for side in (-1,1):

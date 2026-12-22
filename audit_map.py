@@ -3,7 +3,7 @@ from pathlib import Path
 import json, csv, sys
 import numpy as np
 
-def evaluate(root):
+def evaluate(root,render=True):
     def rows(file):
         with (root/file).open() as stream:
             return list(csv.DictReader(stream))
@@ -39,10 +39,22 @@ def evaluate(root):
             dy=np.abs(y-b['y'])-b['d']/2
             dist=np.minimum(dist,np.abs(np.hypot(dx.clip(min=0),dy.clip(min=0))+np.maximum(dx,dy).clip(max=0)))
     img=np.where(raw<0,205,np.where(occupied,0,254)).astype('uint8')[::-1]
-    (root/'mapped.pgm').write_bytes(('P5\n%d %d\n255\n'%(grid['width'],grid['height'])).encode()+img.tobytes())
+    if render:
+        (root/'mapped.pgm').write_bytes(('P5\n%d %d\n255\n'%(grid['width'],grid['height'])).encode()+img.tobytes())
+    gap=float(np.diff(truth[:,0]).max())
+    clear=np.full(len(truth),np.inf)
+    for b in json.loads((root/'geometry.json').read_text()):
+        if b['z']>.32 or b['z']+b['h']<=0:
+            continue
+        dx=np.abs(truth[:,1]-b['x'])-b['w']/2
+        dy=np.abs(truth[:,2]-b['y'])-b['d']/2
+        clear=np.minimum(clear,np.hypot(dx.clip(min=0),dy.clip(min=0))-.26)
     return dict(ate_xy_rmse_m=rms(error[ok]),relative_displacement_rmse_1s_m=rms((error[10:]-error[:-10])[ok[10:]&ok[:-10]]),
                 coverage=float(ok.mean()),samples=int(ok.sum()),cells=int(occupied.sum()),
                 known_area_m2=float((raw>=0).sum()*grid['resolution']**2),
+                unknown_area_m2=float((raw<0).sum()*grid['resolution']**2),
+                clearance_m=float(clear.min()),max_truth_gap_s=gap,
+                swept_clearance_bound_m=float(clear.min()-.46*gap/2),
                 occupied_to_surface_median_m=float(np.median(dist[occupied])),
                 occupied_to_surface_p95_m=float(np.percentile(dist[occupied],95)),
                 deck_contact_samples=len(rows('contacts.csv')))

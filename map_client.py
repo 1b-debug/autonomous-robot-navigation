@@ -8,7 +8,7 @@ import math
 import rclpy
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import OccupancyGrid, Odometry
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import qos_profile_sensor_data, QoSProfile, DurabilityPolicy
 from tf2_ros import Buffer, TransformListener, TransformException
 from rclpy.time import Time
 
@@ -20,7 +20,10 @@ def main(out):
     pub=node.create_publisher(Twist,'cmd_vel',10)
     grids=[]
     odom=[]
-    node.create_subscription(OccupancyGrid,'map',lambda m:grids.__setitem__(slice(None),[m]),qos_profile_sensor_data)
+    qos=qos_profile_sensor_data
+    if json.loads((out/'task.json').read_text())['profile']!='planar':
+        qos=QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL)
+    node.create_subscription(OccupancyGrid,'map',lambda m:grids.__setitem__(slice(None),[m]),qos)
     def record(m):
         odom[:]=[m]
         p=m.pose.pose.position

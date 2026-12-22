@@ -15,7 +15,7 @@ HERE=Path(__file__).resolve().parent
 SHARE=Path('/opt/ros/jazzy/share')
 
 def run(out, scene, profile, mapping=False, guarded=False, fault=None, seed=17, recovery=False,
-        planner='navfn',controller='mppi',strategy=None,command_loss=False):
+        planner='navfn',controller='mppi',strategy=None,command_loss=False,mission_name='standard',motion='standard'):
     out.mkdir(parents=True,exist_ok=False)
     make_robot(out,profile)
     contacts=[]
@@ -24,7 +24,9 @@ def run(out, scene, profile, mapping=False, guarded=False, fault=None, seed=17, 
         contacts=sensors(out)
     build(scene,out,out/'rover.sdf')
     task=json.loads((out/'task.json').read_text())
-    task.update(seed=seed,fault=fault,guarded=guarded,mapping=mapping,profile=profile,recovery=recovery,
+    from missions import mission
+    mission(out,task,mission_name)
+    task.update(seed=seed,motion=motion,fault=fault,guarded=guarded,mapping=mapping,profile=profile,recovery=recovery,
                 planner=planner,controller=controller,strategy=strategy,extra_contacts=contacts,command_loss=command_loss)
     (out/'task.json').write_text(json.dumps(task,indent=2))
     params=(SHARE/'nav2_bringup/params/nav2_params.yaml').read_text()
@@ -42,7 +44,15 @@ def run(out, scene, profile, mapping=False, guarded=False, fault=None, seed=17, 
     if not mapping:
         from planner_config import configure
         cfg=configure(yaml.safe_load(params),planner,controller,seed)
-        params=yaml.safe_dump(tune(cfg) if strategy else cfg)
+        if strategy:
+            tune(cfg)
+        if motion=='bench':
+            # 仅限低滑移仿真。减少转动时引入的虚假平移噪声。
+            cfg['amcl']['ros__parameters'].update(alpha4=.0004)
+        elif motion=='stride':
+            # 多点掉头时，避免反向微小步长的方向歧义。低速输出频率会下降。
+            cfg['amcl']['ros__parameters'].update(update_min_d=.025,update_min_a=.12)
+        params=yaml.safe_dump(cfg)
     (out/'params.yaml').write_text(params)
     config=yaml.safe_load((SHARE/'nav2_minimal_tb3_sim/configs/turtlebot3_waffle_bridge.yaml').read_text())
     if strategy:
@@ -76,6 +86,8 @@ def run(out, scene, profile, mapping=False, guarded=False, fault=None, seed=17, 
         if fault:
             start('faults','python3','-u',HERE/'faults.py',out,fault,str(seed),'--ros-args','-p','use_sim_time:=true')
         start('observe','python3','-u',HERE/'observe.py',out,'180')
+        if mapping:
+            start('events','python3','-u',HERE/'map_events.py',out,profile,'--ros-args','-p','use_sim_time:=true')
         if not mapping:
             if strategy:
                 start('gate','python3','-u',HERE/'drive_gate.py',out,strategy,'loss' if command_loss else 'normal',
@@ -130,6 +142,8 @@ if __name__=='__main__':
     parser.add_argument('out',type=Path)
     parser.add_argument('--recover',action='store_true')
     from policy import MODES
+    from missions import MODES as missions
+    parser.add_argument('--mission',choices=missions,default='standard')
     parser.add_argument('--strategy',choices=MODES)
     parser.add_argument('--command-loss',action='store_true')
     parser.add_argument('--planner',choices=['navfn','rrt'],default='navfn')
@@ -139,8 +153,11 @@ if __name__=='__main__':
     parser.add_argument('--guarded',action='store_true',help='启用前向激光停车区及低速配置')
     parser.add_argument('--mapping',action='store_true',help='二维激光自主建图，完全禁用 AMCL 与静态地图服务器')
     parser.add_argument('--scene',choices=['M01','M02','M03'],default='M01')
+    parser.add_argument('--motion',choices=['standard','bench','stride'],default='standard',help='多点定位参数配置')
     parser.add_argument('--profile',choices=['planar','cloud','rgbd'],default='planar')
     args=parser.parse_args()
+    if args.motion!='standard' and (not args.strategy or args.scene!='M02' or args.mission!='standard'):
+        parser.error('专项定位参数仅用于 M02 多点策略试验')
     if (args.strategy and args.mapping) or (args.command_loss and not args.strategy):
         parser.error('策略仅用于导航，失联测试须指定策略')
     state=Path.home()/'robotics-autonomy'
@@ -148,4 +165,4 @@ if __name__=='__main__':
     with (state/'office.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         os.environ.update(ROS_DOMAIN_ID='84',GZ_PARTITION='rover84',ROS_AUTOMATIC_DISCOVERY_RANGE='LOCALHOST',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',ROS_LOG_DIR=str(state/'log'/args.out.name))
-        raise SystemExit(run(args.out.resolve(),args.scene,args.profile,args.mapping,args.guarded,args.fault,args.seed,args.recover,args.planner,args.controller,args.strategy,args.command_loss))
+        raise SystemExit(run(args.out.resolve(),args.scene,args.profile,args.mapping,args.guarded,args.fault,args.seed,args.recover,args.planner,args.controller,args.strategy,args.command_loss,args.mission,args.motion))

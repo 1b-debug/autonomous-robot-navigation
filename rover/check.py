@@ -1,4 +1,4 @@
-"""Static profile checks, including placement inside a world. No simulation."""
+"""静态检查传感器配置与世界中的放置方式，不启动仿真。"""
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -45,7 +45,7 @@ def check(folder, profile):
 
 if __name__ == '__main__':
     if not __debug__:
-        raise SystemExit('Run without -O to enable checks')
+        raise SystemExit('请去掉 -O 选项，启用全部检查')
     with TemporaryDirectory() as tmp:
         for variant in ('planar', 'cloud', 'rgbd'):
             check(Path(tmp) / variant, variant)
