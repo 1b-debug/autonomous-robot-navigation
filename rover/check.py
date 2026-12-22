@@ -45,7 +45,7 @@ def check(folder, profile):
 
 if __name__ == '__main__':
     if not __debug__:
-        raise SystemExit('Run without -O to enable checks')
+        raise SystemExit('请去掉 -O 选项，启用全部检查')
     with TemporaryDirectory() as tmp:
         for variant in ('planar', 'cloud', 'rgbd'):
             check(Path(tmp) / variant, variant)

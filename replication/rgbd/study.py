@@ -15,7 +15,8 @@ def sha(p):
 
 def evaluate(a,b,t,truth):
     def load(f):
-        rows=list(csv.DictReader(f.open()))
+        with f.open() as stream:
+            rows=list(csv.DictReader(stream))
         assert np.array_equal(t,[float(r['t']) for r in rows])
         ok=np.array([int(r['ok']) for r in rows],dtype=bool)
         xyz=np.array([[float(r[k] or 'nan') for k in 'xyz'] for r in rows])
@@ -23,7 +24,8 @@ def evaluate(a,b,t,truth):
         return xyz,ok,np.array([float(r['ms']) for r in rows])
     x,y=load(a),load(b)
     mask=x[1]&y[1]
-    gt=np.array([[float(r[k]) for k in ('t','x','y','z')] for r in csv.DictReader(truth.open()) if r['name']=='rover01'])
+    with truth.open() as stream:
+        gt=np.array([[float(r[k]) for k in ('t','x','y','z')] for r in csv.DictReader(stream) if r['name']=='rover01'])
     ts=gt[:,0]
     assert np.all(np.diff(ts)>0) and ts[0]<=t[0] and t[-1]<=ts[-1]
     i=np.searchsorted(ts,t).clip(1,len(ts)-1)
@@ -57,7 +59,8 @@ def main(folder,action):
     if action=='plan':
         pilot={}
         for m in ['F2F','F2M']:
-            times=[float(r['ms']) for r in csv.DictReader((folder/('pilot-'+m+'.csv')).open())]
+            with (folder/('pilot-'+m+'.csv')).open() as stream:
+                times=[float(r['ms']) for r in csv.DictReader(stream)]
             pilot[m]=dict(n=len(times),mean_ms=statistics.mean(times),std_ms=statistics.stdev(times))
         store('plan.json',dict(id='D04',created_utc=time.strftime('%FT%TZ',time.gmtime()),
               source='https://arxiv.org/html/2403.06341v1 Table 6',kind='替代验证',
