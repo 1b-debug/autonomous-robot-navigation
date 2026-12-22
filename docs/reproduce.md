@@ -56,6 +56,7 @@ python3 -B audit_gate.py "$D/basic"
 |要复测的行为|run_rover.py 的参数，另给独立输出目录|
 |---|---|
 |四目标巡航|`--scene M02 --strategy fixed --fault clean --recover`|
+|较大定位步长的四目标巡航|`--scene M02 --seed 47 --motion stride --strategy fixed --fault clean --recover`，使用 bench 可复核转向噪声组|
 |临时占道后重获路径|`--scene M02 --mission closure --strategy fixed --fault clean --recover`|
 |人工注入横向先验偏移|`--scene M01 --mission relocalize --strategy fixed --fault clean --recover`|
 |短暂激光断流|`--scene M01 --strategy adaptive --fault outage --recover`|
@@ -82,6 +83,8 @@ python3 -B backend.py "$D/map"
 |原始与补充建图|fcb8bfb|[原计划](../results/maps/map-v1.json)、[同一槽位的补测](../results/maps/map-supplement.json)|
 |正式导航|b10bee0|[58 次闭环](../results/navigation/plan.json)|
 |启动回归|f1646b8|[10 次功能检查](../results/startup/plan.json)|
+|转向噪声探索 turn|cd9b190|[6 次巡航](../results/turn/plan.json)|
+|更新步长探索 stride|ed17248|[3 次巡航](../results/stride/plan.json)|
 
 重跑原版时，在独立 Git 工作树检出相应提交，确保源码字节与计划 inputs 一致。与原始计划不同的包版本、磁盘门槛和参数必须另存新计划。车载计算使用仿真时钟，墙钟、渲染、消息调度与行人交会会波动。固定种子不能保证逐帧一致。
 
@@ -90,7 +93,7 @@ python3 -B backend.py "$D/map"
 ```bash
 git worktree add --detach "$D/original" b10bee0
 python3 -B prepare_batch.py navigation "$D/original" "$D/rerun"
-python3 -Bu "$D/original/batch.py" "$D/rerun"
+python3 -Bu "$D/rerun/source/batch.py" "$D/rerun"
 python3 -B nav_report.py "$D/rerun" > "$D/metrics.json"
 python3 -B compare_navigation.py "$D/metrics.json"
 ```
