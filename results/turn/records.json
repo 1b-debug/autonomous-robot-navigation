@@ -1,0 +1,2077 @@
+{
+  "commit": "cd9b1905c95e01fa75337a4eb8a694e4a07cc681",
+  "plan": "89ecdbe23478187399effecfe7e6b8ac07cf6a21ad1f2a4cc65c45e4d1468330",
+  "expected": 6,
+  "records": [
+    {
+      "id": "standard-47",
+      "block": "standard",
+      "motion": "standard",
+      "scene": "M02",
+      "mission": "standard",
+      "fault": "clean",
+      "strategy": "fixed",
+      "planner": "navfn",
+      "controller": "mppi",
+      "seed": 47,
+      "receipt": "93abe9301eef32d8c6756b58b777dc1fc5cfa49d5e675ebeef5ea43a9ecc5739",
+      "exit": 0,
+      "client": 0,
+      "bytes": 7885925,
+      "elapsed": 80.05580480500001,
+      "success": false,
+      "contact": false,
+      "issues": {},
+      "route": [
+        [
+          -2.5,
+          0,
+          0
+        ],
+        [
+          -2,
+          1.8,
+          1.571
+        ],
+        [
+          -2,
+          0,
+          -1.571
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          -1.7,
+          -1.571
+        ]
+      ],
+      "split": "development",
+      "walker": null,
+      "accepted": true,
+      "timeout_wall": false,
+      "timeout_goal": false,
+      "triggered": true,
+      "global_failures": 5,
+      "progress_failures": 0,
+      "samples": 0,
+      "first_contact": null,
+      "scan": {
+        "mode": "clean",
+        "scan_count": 778,
+        "dropped": 0,
+        "median_hold_s": 0.0,
+        "verified": false,
+        "goals": [
+          {
+            "position_error_m": 0.12021885395012336,
+            "angle_error_rad": 0.017847547455029922,
+            "success": true,
+            "seconds": 8.763000000000002
+          },
+          {
+            "position_error_m": 0.46109602020379187,
+            "angle_error_rad": 0.4284099297232067,
+            "success": true,
+            "seconds": 18.923999999999996
+          },
+          {
+            "position_error_m": 0.23134122817050848,
+            "angle_error_rad": 0.0101546777148701,
+            "success": true,
+            "seconds": 12.711000000000006
+          },
+          {
+            "position_error_m": 0.1745364361960095,
+            "angle_error_rad": 0.012964946675377398,
+            "success": true,
+            "seconds": 9.701999999999998
+          }
+        ],
+        "deck_contact_samples": 0,
+        "stopped": true,
+        "amcl_samples": 707,
+        "amcl_position_rmse_m": 0.3623621043583335,
+        "verified_beams": 280080,
+        "mean_change_m": 0.0,
+        "rms_change_m": 0.0
+      },
+      "timing": {
+        "run": "standard-47",
+        "sim_s": 50.112,
+        "wall_s": 50.111917989000005,
+        "rtf": 1.000001636556797,
+        "topics": {
+          "cmd_vel_nav": {
+            "n": 924,
+            "hz_sim": 18.438697318007662,
+            "hz_wall": 18.438727493983087,
+            "wall_gap_ms": [
+              49.99742900000115,
+              53.30841119999832,
+              1963.9498120000098
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel_smoothed": {
+            "n": 1442,
+            "hz_sim": 28.775542784163473,
+            "hz_wall": 28.775589876973605,
+            "wall_gap_ms": [
+              32.996792000005826,
+              35.052801000006184,
+              1746.2708609999993
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel": {
+            "n": 1416,
+            "hz_sim": 28.256704980842912,
+            "hz_wall": 28.256751224545507,
+            "wall_gap_ms": [
+              33.452987000003986,
+              42.787217100008945,
+              1728.7106129999897
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "drive_cmd": {
+            "n": 1504,
+            "hz_sim": 30.012771392081735,
+            "hz_wall": 30.012820509686755,
+            "wall_gap_ms": [
+              33.049809999994295,
+              36.42267849999996,
+              42.62088100000483
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "odom": {
+            "n": 1392,
+            "hz_sim": 27.777777777777775,
+            "hz_wall": 27.777823237688803,
+            "wall_gap_ms": [
+              36.006697000004806,
+              37.484059999997044,
+              46.00689199999408
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              0.0,
+              6.000000000000227
+            ]
+          },
+          "scan": {
+            "n": 751,
+            "hz_sim": 14.986430395913153,
+            "hz_wall": 14.986454922057682,
+            "wall_gap_ms": [
+              66.44429850000222,
+              71.22589099999175,
+              76.04929199999333
+            ],
+            "signed_stamp_age_ms": [
+              18.000000000000682,
+              21.000000000000796,
+              24.00000000000091
+            ]
+          },
+          "amcl_pose": {
+            "n": 701,
+            "hz_sim": 13.988665389527458,
+            "hz_wall": 13.988688282772882,
+            "wall_gap_ms": [
+              68.39490999999498,
+              75.21210129999858,
+              1733.9133289999893
+            ],
+            "signed_stamp_age_ms": [
+              24.00000000000091,
+              36.000000000001364,
+              44.99999999999993
+            ]
+          },
+          "tf_map": {
+            "n": 752,
+            "hz_sim": 15.006385696040867,
+            "hz_wall": 15.006410254843377,
+            "wall_gap_ms": [
+              68.37746799999422,
+              75.10890249999846,
+              81.95748800000047
+            ],
+            "signed_stamp_age_ms": [
+              -975.9999999999991,
+              -960.9999999999985,
+              -952.0
+            ]
+          },
+          "tf_odom": {
+            "n": 1392,
+            "hz_sim": 27.777777777777775,
+            "hz_wall": 27.777823237688803,
+            "wall_gap_ms": [
+              35.99603000000684,
+              38.81661650000012,
+              44.385947000009196
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              3.0000000000001137,
+              9.000000000000341
+            ]
+          },
+          "plan": {
+            "n": 45,
+            "hz_sim": 0.8979885057471264,
+            "hz_wall": 0.8979899753563191,
+            "wall_gap_ms": [
+              1025.8810005000073,
+              1033.458732999995,
+              6945.1813459999985
+            ],
+            "signed_stamp_age_ms": [
+              3.0000000000001137,
+              3.0000000000001137,
+              6.000000000000227
+            ]
+          }
+        },
+        "start_sim": 13.494,
+        "dispatch_corrected": false,
+        "first_path_wall_ms": 8.90039499999773,
+        "travel_m": 10.061748259390228,
+        "min_circle_clearance_m": 0.12107091686271221,
+        "plans": 45,
+        "extra_plans": 41,
+        "path_length_m": [
+          1.6785300695815977,
+          4.109049113668218,
+          4.150781771581966
+        ],
+        "turn_sum_rad": [
+          2.8897618094203343,
+          6.886383090652441,
+          12.448748436920027
+        ]
+      },
+      "gate": {
+        "run": "standard-47",
+        "policy": "fixed",
+        "commands": 1559,
+        "limits": [
+          0.44
+        ],
+        "radius": [
+          0.7
+        ],
+        "change_acks": 0,
+        "failed_acks": 0,
+        "active_cap_fraction": 0.18858242463117383,
+        "spread_q10_q50_q90": [
+          0.03647750580637393,
+          0.047446195048368604,
+          0.0798611492964697
+        ],
+        "mismatch_s": 0.0,
+        "usable_trigger_counts": {
+          "neither": 117,
+          "age": 0,
+          "spread": 1356,
+          "both": 0
+        }
+      },
+      "consistency": {
+        "run": "standard-47",
+        "n": 705,
+        "invalid": 1,
+        "trace_root_quantiles_m": [
+          0.036413052993058075,
+          0.04722976942177021,
+          0.07847879369072913
+        ],
+        "rmse": 0.3630292116159631,
+        "ellipse95": 0.28936170212765955,
+        "mean_nees": 91.91590623822394,
+        "correlation": 0.7896045199222138
+      },
+      "dispatch": {
+        "duration": 50.10162261637698,
+        "rtf": 1.0000050346103329,
+        "start_lag_s": 0.01037738362302143,
+        "hz": {
+          "cmd_vel_nav": [
+            18.44251646448607,
+            18.442609315370024
+          ],
+          "cmd_vel_smoothed": [
+            28.781502967304014,
+            28.78164787095625
+          ],
+          "cmd_vel": [
+            28.262557698822807,
+            28.26269998978783
+          ],
+          "drive_cmd": [
+            29.999028404894545,
+            29.99917943831293
+          ],
+          "odom": [
+            27.76357186374472,
+            27.7637116425105
+          ],
+          "scan": [
+            14.989534485745711,
+            14.989609952210918
+          ],
+          "amcl_pose": [
+            13.991562815589539,
+            13.991633257656263
+          ],
+          "tf_map": [
+            15.009493919148834,
+            15.009569486102011
+          ],
+          "tf_odom": [
+            27.76357186374472,
+            27.7637116425105
+          ],
+          "plan": [
+            0.8981745031405552,
+            0.8981790250991895
+          ]
+        }
+      },
+      "duration": 50.1,
+      "realtime": true
+    },
+    {
+      "id": "bench-47",
+      "block": "bench",
+      "motion": "bench",
+      "scene": "M02",
+      "mission": "standard",
+      "fault": "clean",
+      "strategy": "fixed",
+      "planner": "navfn",
+      "controller": "mppi",
+      "seed": 47,
+      "receipt": "0d2dbbbcee13097d391bc75c77e01bf605bfbd8e49aeb60e7f023e4b3b591c9c",
+      "exit": 0,
+      "client": 0,
+      "bytes": 8950006,
+      "elapsed": 89.69221519899997,
+      "success": false,
+      "contact": false,
+      "issues": {},
+      "route": [
+        [
+          -2.5,
+          0,
+          0
+        ],
+        [
+          -2,
+          1.8,
+          1.571
+        ],
+        [
+          -2,
+          0,
+          -1.571
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          -1.7,
+          -1.571
+        ]
+      ],
+      "split": "development",
+      "walker": null,
+      "accepted": true,
+      "timeout_wall": false,
+      "timeout_goal": false,
+      "triggered": true,
+      "global_failures": 13,
+      "progress_failures": 0,
+      "samples": 0,
+      "first_contact": null,
+      "scan": {
+        "mode": "clean",
+        "scan_count": 888,
+        "dropped": 0,
+        "median_hold_s": 0.0,
+        "verified": false,
+        "goals": [
+          {
+            "position_error_m": 0.11995918893811557,
+            "angle_error_rad": 0.0016924318800191074,
+            "success": true,
+            "seconds": 8.565000000000001
+          },
+          {
+            "position_error_m": 0.7036522994555553,
+            "angle_error_rad": 0.46837928485486535,
+            "success": true,
+            "seconds": 11.511
+          },
+          {
+            "position_error_m": 0.45362357551462035,
+            "angle_error_rad": 0.010056825249277876,
+            "success": true,
+            "seconds": 13.023000000000003
+          },
+          {
+            "position_error_m": 0.29439639765312514,
+            "angle_error_rad": 0.2939646265254159,
+            "success": true,
+            "seconds": 24.749999999999993
+          }
+        ],
+        "deck_contact_samples": 0,
+        "stopped": true,
+        "amcl_samples": 693,
+        "amcl_position_rmse_m": 0.546111906257856,
+        "verified_beams": 319680,
+        "mean_change_m": 0.0,
+        "rms_change_m": 0.0
+      },
+      "timing": {
+        "run": "bench-47",
+        "sim_s": 57.849,
+        "wall_s": 57.84868136408332,
+        "rtf": 1.0000055080929966,
+        "topics": {
+          "cmd_vel_nav": {
+            "n": 883,
+            "hz_sim": 15.263876644367233,
+            "hz_wall": 15.263960719219277,
+            "wall_gap_ms": [
+              50.07681650000961,
+              95.41378099998445,
+              7011.357470999997
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel_smoothed": {
+            "n": 1419,
+            "hz_sim": 24.52937820878494,
+            "hz_wall": 24.52951331888126,
+            "wall_gap_ms": [
+              33.00759550000976,
+              35.13207320000901,
+              6800.389144000008
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel": {
+            "n": 1408,
+            "hz_sim": 24.33922799011219,
+            "hz_wall": 24.339362052843423,
+            "wall_gap_ms": [
+              33.66874299999267,
+              42.85400949999314,
+              6766.854352999985
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "drive_cmd": {
+            "n": 1735,
+            "hz_sim": 29.99187539974762,
+            "hz_wall": 29.99204059778646,
+            "wall_gap_ms": [
+              33.06837700000642,
+              36.305510950009534,
+              46.250708000002305
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "odom": {
+            "n": 1607,
+            "hz_sim": 27.77921830973742,
+            "hz_wall": 27.77937132025524,
+            "wall_gap_ms": [
+              35.98997699999984,
+              37.60800549999743,
+              42.03168399999413
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              0.0,
+              3.0000000000001137
+            ]
+          },
+          "scan": {
+            "n": 868,
+            "hz_sim": 15.004580891631663,
+            "hz_wall": 15.004663538258587,
+            "wall_gap_ms": [
+              66.4899749999961,
+              71.6174985000066,
+              74.61853200001656
+            ],
+            "signed_stamp_age_ms": [
+              18.000000000000682,
+              21.000000000000796,
+              24.00000000000091
+            ]
+          },
+          "amcl_pose": {
+            "n": 688,
+            "hz_sim": 11.89303185880482,
+            "hz_wall": 11.89309736673031,
+            "wall_gap_ms": [
+              68.72154100000216,
+              75.6944129000118,
+              6875.560760000013
+            ],
+            "signed_stamp_age_ms": [
+              24.00000000000091,
+              36.000000000001364,
+              44.99999999999815
+            ]
+          },
+          "tf_map": {
+            "n": 867,
+            "hz_sim": 14.987294508115959,
+            "hz_wall": 14.987377059527875,
+            "wall_gap_ms": [
+              68.91645349999465,
+              75.31080674999657,
+              85.27412600000162
+            ],
+            "signed_stamp_age_ms": [
+              -975.9999999999991,
+              -960.9999999999985,
+              -954.9999999999983
+            ]
+          },
+          "tf_odom": {
+            "n": 1607,
+            "hz_sim": 27.77921830973742,
+            "hz_wall": 27.77937132025524,
+            "wall_gap_ms": [
+              35.92471749999504,
+              39.037009999994154,
+              50.117079000017384
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              3.0000000000001137,
+              12.000000000000455
+            ]
+          },
+          "plan": {
+            "n": 42,
+            "hz_sim": 0.7260281076595966,
+            "hz_wall": 0.7260321066899317,
+            "wall_gap_ms": [
+              1028.6371930000087,
+              1689.7111510000116,
+              15915.856263999984
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              3.0000000000001137,
+              3.0000000000001137
+            ]
+          }
+        },
+        "start_sim": 16.305,
+        "dispatch_corrected": false,
+        "first_path_wall_ms": 8.815411000000495,
+        "travel_m": 11.070567801613679,
+        "min_circle_clearance_m": 0.11683312937466644,
+        "plans": 42,
+        "extra_plans": 38,
+        "path_length_m": [
+          1.7959731296748274,
+          4.148635110268484,
+          4.18921946684712
+        ],
+        "turn_sum_rad": [
+          2.5867366130351805,
+          7.732078420772089,
+          8.190783447365636
+        ]
+      },
+      "gate": {
+        "run": "bench-47",
+        "policy": "fixed",
+        "commands": 1779,
+        "limits": [
+          0.44
+        ],
+        "radius": [
+          0.7
+        ],
+        "change_acks": 0,
+        "failed_acks": 0,
+        "active_cap_fraction": 0.17256885890949972,
+        "spread_q10_q50_q90": [
+          0.014522050549918451,
+          0.03984324992968885,
+          0.06303376669884467
+        ],
+        "mismatch_s": 0.0,
+        "usable_trigger_counts": {
+          "neither": 480,
+          "age": 0,
+          "spread": 977,
+          "both": 0
+        }
+      },
+      "consistency": {
+        "run": "bench-47",
+        "n": 690,
+        "invalid": 2,
+        "trace_root_quantiles_m": [
+          0.014111404033314828,
+          0.036956744395076846,
+          0.058384389155617424
+        ],
+        "rmse": 0.5475077571123451,
+        "ellipse95": 0.19420289855072465,
+        "mean_nees": 1162.9448600412709,
+        "correlation": 0.30391897887189534
+      },
+      "dispatch": {
+        "duration": 57.837186698246285,
+        "rtf": 1.000007437151941,
+        "start_lag_s": 0.011813301753708316,
+        "hz": {
+          "cmd_vel_nav": [
+            15.266994306048671,
+            15.267107849005008
+          ],
+          "cmd_vel_smoothed": [
+            24.534388358191467,
+            24.534570824165463
+          ],
+          "cmd_vel": [
+            24.34419930115122,
+            24.344380352660306
+          ],
+          "drive_cmd": [
+            29.998001269529382,
+            29.99822436922275
+          ],
+          "odom": [
+            27.767602327875615,
+            27.76780883975316
+          ],
+          "scan": [
+            15.007645591902884,
+            15.007757206043427
+          ],
+          "amcl_pose": [
+            11.89546102215344,
+            11.895549490504468
+          ],
+          "tf_map": [
+            14.990355677626498,
+            14.990467163179321
+          ],
+          "tf_odom": [
+            27.767602327875615,
+            27.76780883975316
+          ],
+          "plan": [
+            0.7261763996082041,
+            0.7261818002924239
+          ]
+        }
+      },
+      "duration": 57.849,
+      "realtime": true
+    },
+    {
+      "id": "bench-101",
+      "block": "bench",
+      "motion": "bench",
+      "scene": "M02",
+      "mission": "standard",
+      "fault": "clean",
+      "strategy": "fixed",
+      "planner": "navfn",
+      "controller": "mppi",
+      "seed": 101,
+      "receipt": "3e0dfad346fb61fd11ef9f9d6d883b5166d3560cac23a5bb85a9e71470cbfe9c",
+      "exit": 0,
+      "client": 0,
+      "bytes": 6428134,
+      "elapsed": 66.85979731,
+      "success": true,
+      "contact": false,
+      "issues": {},
+      "route": [
+        [
+          -2.5,
+          0,
+          0
+        ],
+        [
+          -2,
+          1.8,
+          1.571
+        ],
+        [
+          -2,
+          0,
+          -1.571
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          -1.7,
+          -1.571
+        ]
+      ],
+      "split": "development",
+      "walker": null,
+      "accepted": true,
+      "timeout_wall": false,
+      "timeout_goal": false,
+      "triggered": true,
+      "global_failures": 0,
+      "progress_failures": 0,
+      "samples": 0,
+      "first_contact": null,
+      "scan": {
+        "mode": "clean",
+        "scan_count": 598,
+        "dropped": 0,
+        "median_hold_s": 0.0,
+        "verified": true,
+        "goals": [
+          {
+            "position_error_m": 0.13029645297528758,
+            "angle_error_rad": 0.05297839710752217,
+            "success": true,
+            "seconds": 8.313
+          },
+          {
+            "position_error_m": 0.20925603578990987,
+            "angle_error_rad": 0.2936263078117185,
+            "success": true,
+            "seconds": 9.861
+          },
+          {
+            "position_error_m": 0.1434105897960775,
+            "angle_error_rad": 0.04560603338974682,
+            "success": true,
+            "seconds": 13.11
+          },
+          {
+            "position_error_m": 0.1576293218422678,
+            "angle_error_rad": 0.03164953353171418,
+            "success": true,
+            "seconds": 7.0589999999999975
+          }
+        ],
+        "deck_contact_samples": 0,
+        "stopped": true,
+        "amcl_samples": 571,
+        "amcl_position_rmse_m": 0.1781858146316823,
+        "verified_beams": 215280,
+        "mean_change_m": 0.0,
+        "rms_change_m": 0.0
+      },
+      "timing": {
+        "run": "bench-101",
+        "sim_s": 38.342999999999996,
+        "wall_s": 38.344005834500024,
+        "rtf": 0.9999737681424218,
+        "topics": {
+          "cmd_vel_nav": {
+            "n": 766,
+            "hz_sim": 19.97757087343192,
+            "hz_wall": 19.97704682463801,
+            "wall_gap_ms": [
+              49.95349899999724,
+              53.19903019999401,
+              68.96433500000398
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel_smoothed": {
+            "n": 1161,
+            "hz_sim": 30.279320866911824,
+            "hz_wall": 30.27852658407928,
+            "wall_gap_ms": [
+              33.00108449998618,
+              34.71369555000621,
+              42.22785899997916
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel": {
+            "n": 1148,
+            "hz_sim": 29.94027593041755,
+            "hz_wall": 29.93949054136349,
+            "wall_gap_ms": [
+              33.55322400000205,
+              43.08008480000751,
+              51.061432000011564
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "drive_cmd": {
+            "n": 1151,
+            "hz_sim": 30.018517069608535,
+            "hz_wall": 30.017729628144057,
+            "wall_gap_ms": [
+              33.06523899999547,
+              36.3863281499917,
+              41.83662200000526
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "odom": {
+            "n": 1065,
+            "hz_sim": 27.775604412800252,
+            "hz_wall": 27.77487580710115,
+            "wall_gap_ms": [
+              35.98782000000256,
+              37.80577039999571,
+              40.45961100001705
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              0.0,
+              3.0000000000001137
+            ]
+          },
+          "scan": {
+            "n": 575,
+            "hz_sim": 14.996218344939104,
+            "hz_wall": 14.995824966275269,
+            "wall_gap_ms": [
+              66.43904250000787,
+              71.90880480003585,
+              77.6168620000135
+            ],
+            "signed_stamp_age_ms": [
+              15.000000000000568,
+              21.000000000000796,
+              24.00000000000091
+            ]
+          },
+          "amcl_pose": {
+            "n": 566,
+            "hz_sim": 14.761494927366144,
+            "hz_wall": 14.761107705933568,
+            "wall_gap_ms": [
+              68.76381099999662,
+              75.66747619999886,
+              328.98694900001146
+            ],
+            "signed_stamp_age_ms": [
+              24.00000000000091,
+              36.000000000001364,
+              41.999999999999815
+            ]
+          },
+          "tf_map": {
+            "n": 575,
+            "hz_sim": 14.996218344939104,
+            "hz_wall": 14.995824966275269,
+            "wall_gap_ms": [
+              68.68334249998043,
+              76.0572358999994,
+              84.1588639999884
+            ],
+            "signed_stamp_age_ms": [
+              -975.9999999999991,
+              -960.9999999999985,
+              -952.0000000000017
+            ]
+          },
+          "tf_odom": {
+            "n": 1065,
+            "hz_sim": 27.775604412800252,
+            "hz_wall": 27.77487580710115,
+            "wall_gap_ms": [
+              36.05079149998858,
+              39.49459590001112,
+              51.279284000003145
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              3.0000000000001137,
+              12.000000000000455
+            ]
+          },
+          "plan": {
+            "n": 39,
+            "hz_sim": 1.017134809482826,
+            "hz_wall": 1.017108128147366,
+            "wall_gap_ms": [
+              1026.1068715000192,
+              1032.25143625002,
+              1033.0789139999865
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              3.0000000000001137,
+              6.000000000000227
+            ]
+          }
+        },
+        "start_sim": 12.969,
+        "dispatch_corrected": false,
+        "first_path_wall_ms": 8.580491999993,
+        "travel_m": 9.730496363079926,
+        "min_circle_clearance_m": 0.22125490636581763,
+        "plans": 39,
+        "extra_plans": 35,
+        "path_length_m": [
+          1.6824704421209105,
+          4.114279552053938,
+          4.191596599929769
+        ],
+        "turn_sum_rad": [
+          2.4909500096713755,
+          7.2830221216627065,
+          150.37413362085522
+        ]
+      },
+      "gate": {
+        "run": "bench-101",
+        "policy": "fixed",
+        "commands": 1199,
+        "limits": [
+          0.44
+        ],
+        "radius": [
+          0.7
+        ],
+        "change_acks": 0,
+        "failed_acks": 0,
+        "active_cap_fraction": 0.2627189324437031,
+        "spread_q10_q50_q90": [
+          0.012010488336221089,
+          0.03907156527743904,
+          0.05684775012897896
+        ],
+        "mismatch_s": 0.0,
+        "usable_trigger_counts": {
+          "neither": 329,
+          "age": 0,
+          "spread": 854,
+          "both": 0
+        }
+      },
+      "consistency": {
+        "run": "bench-101",
+        "n": 569,
+        "invalid": 1,
+        "trace_root_quantiles_m": [
+          0.012065176977071053,
+          0.038492853531815696,
+          0.056695106901604043
+        ],
+        "rmse": 0.1785583336310695,
+        "ellipse95": 0.6502636203866432,
+        "mean_nees": 76.20413306813333,
+        "correlation": 0.10569428142476403
+      },
+      "dispatch": {
+        "duration": 38.33323138728768,
+        "rtf": 0.9999739177053982,
+        "start_lag_s": 0.009768612712317548,
+        "hz": {
+          "cmd_vel_nav": [
+            19.9826618387832,
+            19.982140645110196
+          ],
+          "cmd_vel_smoothed": [
+            30.287037068965137,
+            30.28624711354169
+          ],
+          "cmd_vel": [
+            29.947905732275608,
+            29.947124622175593
+          ],
+          "drive_cmd": [
+            30.000079784073996,
+            29.99929731315499
+          ],
+          "odom": [
+            27.78268258264244,
+            27.781957946530493
+          ],
+          "scan": [
+            15.000039892036998,
+            14.999648656577495
+          ],
+          "amcl_pose": [
+            14.765256658944246,
+            14.764871547170197
+          ],
+          "tf_map": [
+            15.000039892036998,
+            14.999648656577495
+          ],
+          "tf_odom": [
+            27.78268258264244,
+            27.781957946530493
+          ],
+          "plan": [
+            1.0173940100685963,
+            1.0173674740982996
+          ]
+        }
+      },
+      "duration": 38.342999999999996,
+      "realtime": true
+    },
+    {
+      "id": "standard-101",
+      "block": "standard",
+      "motion": "standard",
+      "scene": "M02",
+      "mission": "standard",
+      "fault": "clean",
+      "strategy": "fixed",
+      "planner": "navfn",
+      "controller": "mppi",
+      "seed": 101,
+      "receipt": "3c9d872b0c90e0c8eb746c0312df83641bd0b5be0eac1e30e04d9d46b011b5bf",
+      "exit": 0,
+      "client": 0,
+      "bytes": 6359448,
+      "elapsed": 67.18979706300001,
+      "success": true,
+      "contact": false,
+      "issues": {},
+      "route": [
+        [
+          -2.5,
+          0,
+          0
+        ],
+        [
+          -2,
+          1.8,
+          1.571
+        ],
+        [
+          -2,
+          0,
+          -1.571
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          -1.7,
+          -1.571
+        ]
+      ],
+      "split": "development",
+      "walker": null,
+      "accepted": true,
+      "timeout_wall": false,
+      "timeout_goal": false,
+      "triggered": true,
+      "global_failures": 0,
+      "progress_failures": 0,
+      "samples": 0,
+      "first_contact": null,
+      "scan": {
+        "mode": "clean",
+        "scan_count": 601,
+        "dropped": 0,
+        "median_hold_s": 0.0,
+        "verified": true,
+        "goals": [
+          {
+            "position_error_m": 0.12745925297156027,
+            "angle_error_rad": 0.0021796989089506447,
+            "success": true,
+            "seconds": 8.715000000000002
+          },
+          {
+            "position_error_m": 0.1659021860504838,
+            "angle_error_rad": 0.24173964218685362,
+            "success": true,
+            "seconds": 9.363
+          },
+          {
+            "position_error_m": 0.12567766710332723,
+            "angle_error_rad": 0.02241467910937845,
+            "success": true,
+            "seconds": 12.905999999999999
+          },
+          {
+            "position_error_m": 0.17044260788756407,
+            "angle_error_rad": 0.0014998482157770887,
+            "success": true,
+            "seconds": 7.820999999999998
+          }
+        ],
+        "deck_contact_samples": 0,
+        "stopped": true,
+        "amcl_samples": 569,
+        "amcl_position_rmse_m": 0.1474626438945309,
+        "verified_beams": 216360,
+        "mean_change_m": 0.0,
+        "rms_change_m": 0.0
+      },
+      "timing": {
+        "run": "standard-101",
+        "sim_s": 38.805,
+        "wall_s": 38.806331879499965,
+        "rtf": 0.999965678809734,
+        "topics": {
+          "cmd_vel_nav": {
+            "n": 752,
+            "hz_sim": 19.378946012111843,
+            "hz_wall": 19.378280903618602,
+            "wall_gap_ms": [
+              49.845210999990286,
+              53.78332949999276,
+              697.4099959999762
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel_smoothed": {
+            "n": 1125,
+            "hz_sim": 28.991109393119444,
+            "hz_wall": 28.99011438373794,
+            "wall_gap_ms": [
+              32.983606999977155,
+              35.23860294998542,
+              663.3195300000239
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel": {
+            "n": 1113,
+            "hz_sim": 28.68187089292617,
+            "hz_wall": 28.680886496978065,
+            "wall_gap_ms": [
+              33.3505425000169,
+              43.0813130999951,
+              667.0256849999987
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "drive_cmd": {
+            "n": 1091,
+            "hz_sim": 28.114933642571835,
+            "hz_wall": 28.11396870458497,
+            "wall_gap_ms": [
+              33.101943499985964,
+              36.620060800038345,
+              684.9647849999769
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "odom": {
+            "n": 1037,
+            "hz_sim": 26.7233603917021,
+            "hz_wall": 26.722443214165548,
+            "wall_gap_ms": [
+              35.95619549997764,
+              37.85953200002723,
+              680.6378759999916
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              20.99999999999511,
+              164.99999999999915
+            ]
+          },
+          "scan": {
+            "n": 571,
+            "hz_sim": 14.714598634196625,
+            "hz_wall": 14.71409361165721,
+            "wall_gap_ms": [
+              66.41132100000391,
+              72.637392799993,
+              708.5194239999737
+            ],
+            "signed_stamp_age_ms": [
+              18.000000000000682,
+              87.0000000000033,
+              648.0000000000032
+            ]
+          },
+          "amcl_pose": {
+            "n": 562,
+            "hz_sim": 14.482669759051669,
+            "hz_wall": 14.482172696587307,
+            "wall_gap_ms": [
+              67.75273699997797,
+              76.91431899996815,
+              699.3594239999652
+            ],
+            "signed_stamp_age_ms": [
+              24.00000000000091,
+              125.84999999999782,
+              648.0000000000032
+            ]
+          },
+          "tf_map": {
+            "n": 550,
+            "hz_sim": 14.173431258858395,
+            "hz_wall": 14.172944809827436,
+            "wall_gap_ms": [
+              68.0031200000144,
+              77.04381519998833,
+              716.7652690000068
+            ],
+            "signed_stamp_age_ms": [
+              -975.9999999999991,
+              -955.0000000000034,
+              -685.0000000000023
+            ]
+          },
+          "tf_odom": {
+            "n": 1007,
+            "hz_sim": 25.950264141218916,
+            "hz_wall": 25.94937349726587,
+            "wall_gap_ms": [
+              35.90621600002919,
+              39.75244749999263,
+              752.7074089999815
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              6.000000000000227,
+              80.99999999999952
+            ]
+          },
+          "plan": {
+            "n": 40,
+            "hz_sim": 1.0307950006442468,
+            "hz_wall": 1.0307596225329045,
+            "wall_gap_ms": [
+              1019.8701529999994,
+              1048.0069986999981,
+              1616.2692820000188
+            ],
+            "signed_stamp_age_ms": [
+              3.0000000000001137,
+              10.049999999999713,
+              567.0000000000002
+            ]
+          }
+        },
+        "start_sim": 12.504,
+        "dispatch_corrected": false,
+        "first_path_wall_ms": 9.97938399996201,
+        "travel_m": 9.660619982242041,
+        "min_circle_clearance_m": 0.19611587127121144,
+        "plans": 40,
+        "extra_plans": 36,
+        "path_length_m": [
+          1.675877085499625,
+          4.067458770222396,
+          4.089911905924617
+        ],
+        "turn_sum_rad": [
+          2.2410145895790805,
+          6.993889443747108,
+          10.645304623247988
+        ]
+      },
+      "gate": {
+        "run": "standard-101",
+        "policy": "fixed",
+        "commands": 1141,
+        "limits": [
+          0.44
+        ],
+        "radius": [
+          0.7
+        ],
+        "change_acks": 0,
+        "failed_acks": 0,
+        "active_cap_fraction": 0.2392638036809816,
+        "spread_q10_q50_q90": [
+          0.027862449470132156,
+          0.042063057184155296,
+          0.057642390445195944
+        ],
+        "mismatch_s": 0.0,
+        "usable_trigger_counts": {
+          "neither": 116,
+          "age": 0,
+          "spread": 1002,
+          "both": 4
+        }
+      },
+      "consistency": {
+        "run": "standard-101",
+        "n": 567,
+        "invalid": 1,
+        "trace_root_quantiles_m": [
+          0.030149688789628492,
+          0.04249723261448337,
+          0.05769353915318788
+        ],
+        "rmse": 0.1478073245366672,
+        "ellipse95": 0.5784832451499118,
+        "mean_nees": 29.836411044581688,
+        "correlation": 0.4960476153702383
+      },
+      "dispatch": {
+        "duration": 38.79339621823662,
+        "rtf": 0.9999681126702615,
+        "start_lag_s": 0.011603781763371401,
+        "hz": {
+          "cmd_vel_nav": [
+            19.384742593031536,
+            19.384124465352578
+          ],
+          "cmd_vel_smoothed": [
+            28.999781139841062,
+            28.998856414257514
+          ],
+          "cmd_vel": [
+            28.69045014101609,
+            28.689535279172098
+          ],
+          "drive_cmd": [
+            28.123343309836976,
+            28.122446531515507
+          ],
+          "odom": [
+            26.731353815124606,
+            26.730501423631146
+          ],
+          "scan": [
+            14.719000027421552,
+            14.718530677814258
+          ],
+          "amcl_pose": [
+            14.487001778302824,
+            14.486539826500197
+          ],
+          "tf_map": [
+            14.177670779477852,
+            14.177218691414783
+          ],
+          "tf_odom": [
+            25.958026318062178,
+            25.957198585917613
+          ],
+          "plan": [
+            1.031103329416571,
+            1.0310704502847117
+          ]
+        }
+      },
+      "duration": 38.805,
+      "realtime": true
+    },
+    {
+      "id": "standard-157",
+      "block": "standard",
+      "motion": "standard",
+      "scene": "M02",
+      "mission": "standard",
+      "fault": "clean",
+      "strategy": "fixed",
+      "planner": "navfn",
+      "controller": "mppi",
+      "seed": 157,
+      "receipt": "ffab746e84dceaccd42ae5edeebe6feac22b1d46b244964393e52278982eafe2",
+      "exit": 0,
+      "client": 0,
+      "bytes": 6738101,
+      "elapsed": 69.489190189,
+      "success": true,
+      "contact": false,
+      "issues": {},
+      "route": [
+        [
+          -2.5,
+          0,
+          0
+        ],
+        [
+          -2,
+          1.8,
+          1.571
+        ],
+        [
+          -2,
+          0,
+          -1.571
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          -1.7,
+          -1.571
+        ]
+      ],
+      "split": "development",
+      "walker": null,
+      "accepted": true,
+      "timeout_wall": false,
+      "timeout_goal": false,
+      "triggered": true,
+      "global_failures": 0,
+      "progress_failures": 0,
+      "samples": 0,
+      "first_contact": null,
+      "scan": {
+        "mode": "clean",
+        "scan_count": 621,
+        "dropped": 0,
+        "median_hold_s": 0.0,
+        "verified": true,
+        "goals": [
+          {
+            "position_error_m": 0.10610586408400262,
+            "angle_error_rad": 0.031513295685827725,
+            "success": true,
+            "seconds": 8.801999999999998
+          },
+          {
+            "position_error_m": 0.1556138442066911,
+            "angle_error_rad": 0.2095510572641037,
+            "success": true,
+            "seconds": 9.912000000000003
+          },
+          {
+            "position_error_m": 0.1517207603871152,
+            "angle_error_rad": 0.018696628555237127,
+            "success": true,
+            "seconds": 14.061
+          },
+          {
+            "position_error_m": 0.15962279333067042,
+            "angle_error_rad": 0.0325730110187048,
+            "success": true,
+            "seconds": 7.109999999999999
+          }
+        ],
+        "deck_contact_samples": 0,
+        "stopped": true,
+        "amcl_samples": 596,
+        "amcl_position_rmse_m": 0.16568479171236852,
+        "verified_beams": 223560,
+        "mean_change_m": 0.0,
+        "rms_change_m": 0.0
+      },
+      "timing": {
+        "run": "standard-157",
+        "sim_s": 39.885,
+        "wall_s": 39.8863087650833,
+        "rtf": 0.9999671876108915,
+        "topics": {
+          "cmd_vel_nav": {
+            "n": 797,
+            "hz_sim": 19.9824495424345,
+            "hz_wall": 19.981793870524772,
+            "wall_gap_ms": [
+              49.90604549999489,
+              53.67403824999428,
+              74.43269899999905
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel_smoothed": {
+            "n": 1208,
+            "hz_sim": 30.28707534160712,
+            "hz_wall": 30.286081550306054,
+            "wall_gap_ms": [
+              33.000499000024774,
+              35.1414109000018,
+              43.080840000015996
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel": {
+            "n": 1192,
+            "hz_sim": 29.885922025824247,
+            "hz_wall": 29.884941397321867,
+            "wall_gap_ms": [
+              33.59962000001815,
+              42.86610200000496,
+              49.26985800000239
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "drive_cmd": {
+            "n": 1197,
+            "hz_sim": 30.011282437006393,
+            "hz_wall": 30.010297695129427,
+            "wall_gap_ms": [
+              33.06612549999954,
+              36.54027025000062,
+              41.14671199999975
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "odom": {
+            "n": 1108,
+            "hz_sim": 27.779867117964148,
+            "hz_wall": 27.77895559415489,
+            "wall_gap_ms": [
+              35.9918279999647,
+              37.59702459998948,
+              41.37623700000859
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              0.0,
+              3.0000000000001137
+            ]
+          },
+          "scan": {
+            "n": 599,
+            "hz_sim": 15.018177259621412,
+            "hz_wall": 15.017684477345469,
+            "wall_gap_ms": [
+              66.73534399999426,
+              72.43235590001404,
+              76.27216900004896
+            ],
+            "signed_stamp_age_ms": [
+              18.000000000000682,
+              21.000000000000796,
+              27.000000000001023
+            ]
+          },
+          "amcl_pose": {
+            "n": 591,
+            "hz_sim": 14.817600601729975,
+            "hz_wall": 14.817114400853375,
+            "wall_gap_ms": [
+              68.6755134999828,
+              75.30291955000052,
+              280.6233549999888
+            ],
+            "signed_stamp_age_ms": [
+              24.00000000000091,
+              36.000000000001364,
+              44.99999999999993
+            ]
+          },
+          "tf_map": {
+            "n": 598,
+            "hz_sim": 14.993105177384983,
+            "hz_wall": 14.992613217783958,
+            "wall_gap_ms": [
+              68.69992699995464,
+              75.5847464000226,
+              82.71702999996933
+            ],
+            "signed_stamp_age_ms": [
+              -975.9999999999991,
+              -960.9999999999985,
+              -952.0
+            ]
+          },
+          "tf_odom": {
+            "n": 1108,
+            "hz_sim": 27.779867117964148,
+            "hz_wall": 27.77895559415489,
+            "wall_gap_ms": [
+              35.96908699995538,
+              39.56146409998382,
+              44.70573800000466
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              3.0000000000001137,
+              9.000000000000341
+            ]
+          },
+          "plan": {
+            "n": 40,
+            "hz_sim": 1.0028832894571895,
+            "hz_wall": 1.0028503824604653,
+            "wall_gap_ms": [
+              1021.4073409999855,
+              1032.0179021999934,
+              1034.410539000021
+            ],
+            "signed_stamp_age_ms": [
+              2.9999999999992255,
+              3.0000000000001137,
+              6.000000000000227
+            ]
+          }
+        },
+        "start_sim": 14.13,
+        "dispatch_corrected": false,
+        "first_path_wall_ms": 9.29613599998902,
+        "travel_m": 9.85942294292868,
+        "min_circle_clearance_m": 0.2306832342484778,
+        "plans": 40,
+        "extra_plans": 36,
+        "path_length_m": [
+          1.6909931435514245,
+          4.159934348321535,
+          4.173601193012861
+        ],
+        "turn_sum_rad": [
+          2.0194703348149123,
+          6.165861599920963,
+          6.442192866027732
+        ]
+      },
+      "gate": {
+        "run": "standard-157",
+        "policy": "fixed",
+        "commands": 1244,
+        "limits": [
+          0.44
+        ],
+        "radius": [
+          0.7
+        ],
+        "change_acks": 0,
+        "failed_acks": 0,
+        "active_cap_fraction": 0.2604501607717042,
+        "spread_q10_q50_q90": [
+          0.0284920714449262,
+          0.04124928488727221,
+          0.054647611174103744
+        ],
+        "mismatch_s": 0.0,
+        "usable_trigger_counts": {
+          "neither": 160,
+          "age": 0,
+          "spread": 1071,
+          "both": 0
+        }
+      },
+      "consistency": {
+        "run": "standard-157",
+        "n": 593,
+        "invalid": 2,
+        "trace_root_quantiles_m": [
+          0.028631375797782476,
+          0.040943058845279094,
+          0.05483043302899555
+        ],
+        "rmse": 0.1661962866251666,
+        "ellipse95": 0.654300168634064,
+        "mean_nees": 25.033776264471168,
+        "correlation": 0.579737124420105
+      },
+      "dispatch": {
+        "duration": 39.88847482914548,
+        "rtf": 0.9999675018582524,
+        "start_lag_s": -0.003474829145481806,
+        "hz": {
+          "cmd_vel_nav": [
+            19.980708799065255,
+            19.980059463158486
+          ],
+          "cmd_vel_smoothed": [
+            30.2844369250575,
+            30.283452737133565
+          ],
+          "cmd_vel": [
+            29.883318555189188,
+            29.882347402866895
+          ],
+          "drive_cmd": [
+            30.008668045773035,
+            30.00769281982523
+          ],
+          "odom": [
+            27.777447113380553,
+            27.77654439796688
+          ],
+          "scan": [
+            15.016868971944902,
+            15.016380951608449
+          ],
+          "amcl_pose": [
+            14.816309787010747,
+            14.815828284475113
+          ],
+          "tf_map": [
+            14.991799073828133,
+            14.991311868216782
+          ],
+          "tf_odom": [
+            27.777447113380553,
+            27.77654439796688
+          ],
+          "plan": [
+            1.002795924670778,
+            1.0027633356666743
+          ]
+        }
+      },
+      "duration": 39.885,
+      "realtime": true
+    },
+    {
+      "id": "bench-157",
+      "block": "bench",
+      "motion": "bench",
+      "scene": "M02",
+      "mission": "standard",
+      "fault": "clean",
+      "strategy": "fixed",
+      "planner": "navfn",
+      "controller": "mppi",
+      "seed": 157,
+      "receipt": "98778a36854378464a698af6931186dea4b70767d82cdbcd879285090635255e",
+      "exit": 1,
+      "client": 1,
+      "bytes": 9055650,
+      "elapsed": 90.534344411,
+      "success": false,
+      "contact": false,
+      "issues": {},
+      "route": [
+        [
+          -2.5,
+          0,
+          0
+        ],
+        [
+          -2,
+          1.8,
+          1.571
+        ],
+        [
+          -2,
+          0,
+          -1.571
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          -1.7,
+          -1.571
+        ]
+      ],
+      "split": "development",
+      "walker": null,
+      "accepted": true,
+      "timeout_wall": false,
+      "timeout_goal": false,
+      "triggered": true,
+      "global_failures": 19,
+      "progress_failures": 0,
+      "samples": 0,
+      "first_contact": null,
+      "scan": {
+        "mode": "clean",
+        "scan_count": 939,
+        "dropped": 0,
+        "median_hold_s": 0.0,
+        "verified": false,
+        "goals": [
+          {
+            "position_error_m": 0.1199544322713622,
+            "angle_error_rad": 0.0007910891772699991,
+            "success": true,
+            "seconds": 8.715
+          },
+          {
+            "position_error_m": 0.8545327110910345,
+            "angle_error_rad": 0.52147120869418,
+            "success": true,
+            "seconds": 21.462000000000003
+          },
+          {
+            "position_error_m": 0.46185243313822755,
+            "angle_error_rad": 0.019980555970508896,
+            "success": true,
+            "seconds": 12.863999999999997
+          },
+          {
+            "position_error_m": 1.5601900762552672,
+            "angle_error_rad": 1.1411992253234786,
+            "success": false,
+            "seconds": 17.724000000000004
+          }
+        ],
+        "deck_contact_samples": 0,
+        "stopped": true,
+        "amcl_samples": 713,
+        "amcl_position_rmse_m": 0.5582725473941869,
+        "verified_beams": 338040,
+        "mean_change_m": 0.0,
+        "rms_change_m": 0.0
+      },
+      "timing": {
+        "run": "bench-157",
+        "sim_s": 60.765,
+        "wall_s": 60.76527996868185,
+        "rtf": 0.9999953926208849,
+        "topics": {
+          "cmd_vel_nav": {
+            "n": 864,
+            "hz_sim": 14.218711429276722,
+            "hz_wall": 14.218645918282638,
+            "wall_gap_ms": [
+              50.1156419999802,
+              100.04073249998555,
+              6101.520533999974
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel_smoothed": {
+            "n": 1450,
+            "hz_sim": 23.862420801448202,
+            "hz_wall": 23.862310858228966,
+            "wall_gap_ms": [
+              32.99284600001329,
+              35.15832100001716,
+              5874.278219000018
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "cmd_vel": {
+            "n": 1437,
+            "hz_sim": 23.64848185633177,
+            "hz_wall": 23.64837289881036,
+            "wall_gap_ms": [
+              33.57346400002825,
+              42.91113725001594,
+              5873.365284000045
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "drive_cmd": {
+            "n": 1814,
+            "hz_sim": 29.8527112647083,
+            "hz_wall": 29.85257372194989,
+            "wall_gap_ms": [
+              33.08256600001869,
+              36.28373259999762,
+              365.1732370000218
+            ],
+            "signed_stamp_age_ms": null
+          },
+          "odom": {
+            "n": 1683,
+            "hz_sim": 27.696864971611948,
+            "hz_wall": 27.696737361654723,
+            "wall_gap_ms": [
+              35.97730500001717,
+              37.628720349997025,
+              350.7450640000229
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              0.0,
+              161.99999999999903
+            ]
+          },
+          "scan": {
+            "n": 911,
+            "hz_sim": 14.992183000082283,
+            "hz_wall": 14.99211392541144,
+            "wall_gap_ms": [
+              66.51067199999261,
+              71.9819231999935,
+              355.2970339999888
+            ],
+            "signed_stamp_age_ms": [
+              18.000000000000682,
+              21.000000000000796,
+              294.00000000000045
+            ]
+          },
+          "amcl_pose": {
+            "n": 707,
+            "hz_sim": 11.634987245947503,
+            "hz_wall": 11.634933639150262,
+            "wall_gap_ms": [
+              68.93050000002177,
+              76.25597725001398,
+              5794.9637660000235
+            ],
+            "signed_stamp_age_ms": [
+              24.00000000000091,
+              36.000000000001364,
+              294.00000000000045
+            ]
+          },
+          "tf_map": {
+            "n": 910,
+            "hz_sim": 14.97572615815025,
+            "hz_wall": 14.975657159302315,
+            "wall_gap_ms": [
+              68.86894899997742,
+              75.44085619999805,
+              363.4526570000389
+            ],
+            "signed_stamp_age_ms": [
+              -975.9999999999991,
+              -960.9999999999985,
+              -756.999999999998
+            ]
+          },
+          "tf_odom": {
+            "n": 1676,
+            "hz_sim": 27.581667078087715,
+            "hz_wall": 27.581539998890857,
+            "wall_gap_ms": [
+              35.97661599997082,
+              39.07337980000989,
+              352.66088699995635
+            ],
+            "signed_stamp_age_ms": [
+              0.0,
+              3.0000000000001137,
+              54.000000000002046
+            ]
+          },
+          "plan": {
+            "n": 39,
+            "hz_sim": 0.6418168353492965,
+            "hz_wall": 0.6418138782558136,
+            "wall_gap_ms": [
+              1022.735947000001,
+              1086.3716349999745,
+              5953.681923999966
+            ],
+            "signed_stamp_age_ms": [
+              3.0000000000001137,
+              6.000000000000227,
+              6.000000000000227
+            ]
+          }
+        },
+        "start_sim": 13.962,
+        "dispatch_corrected": false,
+        "first_path_wall_ms": 10.354779000010694,
+        "travel_m": 8.8904427647972,
+        "min_circle_clearance_m": 0.1561175299484292,
+        "plans": 39,
+        "extra_plans": 35,
+        "path_length_m": [
+          1.843756340511203,
+          4.011873763966292,
+          4.061724165499678
+        ],
+        "turn_sum_rad": [
+          3.137775976614332,
+          6.427032125682011,
+          7.788616479412259
+        ]
+      },
+      "gate": {
+        "run": "bench-157",
+        "policy": "fixed",
+        "commands": 1877,
+        "limits": [
+          0.44
+        ],
+        "radius": [
+          0.7
+        ],
+        "change_acks": 0,
+        "failed_acks": 0,
+        "active_cap_fraction": 0.1054874800213106,
+        "spread_q10_q50_q90": [
+          0.010556930134606702,
+          0.032928073679373386,
+          0.04979400662738549
+        ],
+        "mismatch_s": 0.0,
+        "usable_trigger_counts": {
+          "neither": 733,
+          "age": 0,
+          "spread": 763,
+          "both": 2
+        }
+      },
+      "consistency": {
+        "run": "bench-157",
+        "n": 711,
+        "invalid": 1,
+        "trace_root_quantiles_m": [
+          0.008975485168543457,
+          0.03183599129271978,
+          0.048308415390541426
+        ],
+        "rmse": 0.5592194871065435,
+        "ellipse95": 0.19127988748241911,
+        "mean_nees": 1614.9617150139902,
+        "correlation": 0.3286599003769588
+      },
+      "dispatch": {
+        "duration": 60.755268202450594,
+        "rtf": 0.9999980740352346,
+        "start_lag_s": 0.009731797549406451,
+        "hz": {
+          "cmd_vel_nav": [
+            14.220988986847237,
+            14.220961597723518
+          ],
+          "cmd_vel_smoothed": [
+            23.866243091352423,
+            23.866197125809144
+          ],
+          "cmd_vel": [
+            23.65226987742995,
+            23.652224323991543
+          ],
+          "drive_cmd": [
+            29.841033603187547,
+            29.84097613040826
+          ],
+          "odom": [
+            27.68484198596881,
+            27.68478866593861
+          ],
+          "scan": [
+            14.994584452566937,
+            14.994555573525608
+          ],
+          "amcl_pose": [
+            11.63685094178356,
+            11.636828529618665
+          ],
+          "tf_map": [
+            14.9781249745729,
+            14.978096127231945
+          ],
+          "tf_odom": [
+            27.569625640010557,
+            27.569572541882977
+          ],
+          "plan": [
+            0.64191964176741,
+            0.6419184054527977
+          ]
+        }
+      },
+      "duration": 60.765,
+      "realtime": true
+    }
+  ]
+}

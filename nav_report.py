@@ -86,7 +86,15 @@ def score(folder,job,key):
             route=row['route_audit']=evaluate(p)
         except (OSError,ValueError,IndexError,KeyError):
             return row
-    if len(route['goals'])==1:
+    if len(row.get('route',[]))>2:
+        goals=route['goals']
+        row.pop('penalty')
+        row['duration']=sum(g['seconds'] for g in goals)
+        row['timeout_goal']=any(g['seconds']>75 for g in goals)
+        row['success']=bool(info['returncode']==info.get('client_exit')==0 and
+                            route['verified'] and row['contact'] is False and
+                            len(goals)==len(row['route'])-1 and all(0<g['seconds']<=75 for g in goals))
+    elif len(route['goals'])==1:
         duration=route['goals'][0]['seconds']
         row['timeout_goal']=duration>75
         row['return_state']=json.loads((p/'goals.jsonl').read_text().splitlines()[0])['result']
@@ -103,9 +111,11 @@ def score(folder,job,key):
     return row
 
 
-def collect(folder,partial=False):
+def collect(folder,partial=False,registered=None):
     key=sha(folder/'plan.json')
-    if (folder/'registered.sha256').read_text().strip()!=key:
+    if registered is None:
+        registered=(folder/'registered.sha256').read_text().strip()
+    if registered!=key:
         raise ValueError('预注册摘要不匹配')
     plan=load(folder/'plan.json')
     if sha(folder/'environment.tsv')!=plan['environment'] or any(

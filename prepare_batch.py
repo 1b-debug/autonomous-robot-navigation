@@ -8,7 +8,8 @@ import shutil
 import subprocess
 
 ROOT=Path(__file__).resolve().parent
-FILES={'maps':'maps/map-v1.json','navigation':'navigation/plan.json','startup':'startup/plan.json'}
+FILES={'maps':'maps/map-v1.json','navigation':'navigation/plan.json','startup':'startup/plan.json',
+       'turn':'turn/plan.json','stride':'stride/plan.json'}
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -29,6 +30,12 @@ def prepare(kind,src,out,reserve):
                 environment=digest(packages),id=out.name,min_free={str(out.parent):reserve},
                 utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),local_replication=True)
     out.mkdir()
+    for path,expected in spec['inputs'].items():
+        target=out/'source'/path
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(src/path,target)
+        if digest(target.read_bytes())!=expected:
+            raise ValueError('复制后摘要不符 '+path)
     (out/'environment.tsv').write_bytes(packages)
     data=(json.dumps(spec,indent=2,ensure_ascii=False)+'\n').encode()
     (out/'plan.json').write_bytes(data)
